@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Como manter a base de conhecimento atualizada | Blog Intellih</title>
+  <meta name="description" content="Aprenda a manter bases de conhecimento com responsáveis, revisões, versões, gestão de mudanças e testes. Veja um exemplo prático de governança." />
+  <link rel="canonical" href="https://www.intellih.com.br/blog/como-manter-base-de-conhecimento-atualizada-consistente-confiavel" />
+
+  <meta property="og:title" content="Como manter uma base de conhecimento atualizada, consistente e confiável? | Blog Intellih" />
+  <meta property="og:description" content="Aprenda a manter bases de conhecimento com responsáveis, revisões, versões, gestão de mudanças e testes. Veja um exemplo prático de governança." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.intellih.com.br/blog/como-manter-base-de-conhecimento-atualizada-consistente-confiavel" />
+  <meta property="og:image" content="https://www.intellih.com.br/og-image.jpg" />
+
+  <link rel="icon" href="/favicon_intellih.ico" />
+
+  <!-- Meta Pixel Code - Intellih Principal -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;
+  n.push=n;
+  n.loaded=!0;
+  n.version='2.0';
+  n.queue=[];
+  t=b.createElement(e);
+  t.async=!0;
+  t.src=v;
+  s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}
+  (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '1240394014783181');
+  fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1240394014783181&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Como manter uma base de conhecimento atualizada, consistente e confiável?",
+  "description": "Aprenda a manter bases de conhecimento com responsáveis, revisões, versões, gestão de mudanças e testes. Veja um exemplo prático de governança.",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.intellih.com.br/og-image.jpg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.intellih.com.br/blog/como-manter-base-de-conhecimento-atualizada-consistente-confiavel"
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f5f2;
+      --text: #191715;
+      --text-soft: #5f5a55;
+      --muted: #817870;
+      --line: #e7e0d8;
+      --brand: #c65f22;
+      --brand-dark: #944314;
+      --brand-light: #e47c3c;
+      --brand-soft: #fff0e7;
+      --graphite: #25211e;
+      --radius: 24px;
+      --shadow-soft: 0 10px 28px rgba(21, 18, 15, 0.08);
+      --max: 1160px;
+      --article-max: 820px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0 0 1.1rem; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 224, 216, 0.78);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(198, 95, 34, 0.24);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 13px 20px;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 820;
+      white-space: nowrap;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(198, 95, 34, 0.25);
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .article-hero {
+      padding: 74px 0 46px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(198, 95, 34, 0.16), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(37, 33, 30, 0.10), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #fbf8f5 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .article-hero-inner { max-width: var(--article-max); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid #ffd7c1;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 840;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 5px rgba(198, 95, 34, 0.14);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(2.35rem, 4.7vw, 4.5rem);
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+      margin: 42px 0 16px;
+    }
+    .article-meta {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 18px;
+    }
+    .lead {
+      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+      color: var(--text-soft);
+      max-width: 760px;
+    }
+    .article-wrap { padding: 56px 0 76px; }
+    .article-content {
+      max-width: var(--article-max);
+      margin: 0 auto;
+      font-size: 1.06rem;
+    }
+    .article-content strong { color: var(--text); }
+    .article-content ul {
+      margin: 18px 0 24px;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .article-content li {
+      position: relative;
+      padding-left: 28px;
+      color: var(--text-soft);
+    }
+    .article-content li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .callout {
+      margin: 32px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--brand-soft);
+      border: 1px solid #ffd7c1;
+      box-shadow: var(--shadow-soft);
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .article-cta {
+      margin-top: 52px;
+      padding: 34px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(198,95,34,.24), transparent 32%),
+        linear-gradient(135deg, #201c19, #11100f);
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(21, 18, 15, 0.14);
+    }
+    .article-cta h2 { margin-top: 0; color: #fff; }
+    .article-cta p { color: #d8d0c8; }
+    .article-nav {
+      max-width: var(--article-max);
+      margin: 40px auto 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer {
+      background: #11100f;
+      color: #cfc7bf;
+      padding: 40px 0;
+    }
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: #fff; font-weight: 760; }
+    .socials { display: flex; gap: 10px; align-items: center; }
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .socials a:hover {
+      transform: translateY(-1px);
+      background: rgba(198,95,34,.82);
+      border-color: rgba(255,255,255,.18);
+    }
+    .socials svg { width: 20px; height: 20px; fill: currentColor; }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: var(--shadow-soft);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 28px)); }
+      .article-hero { padding: 56px 0 36px; }
+      .article-wrap { padding: 42px 0 58px; }
+      .brand span:last-child { display: none; }
+      .btn, .article-nav .btn { width: 100%; }
+      .article-cta { padding: 24px; border-radius: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Intellih Tecnologia">
+        <span class="brand-mark">I</span>
+        <span>Intellih Tecnologia</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+        <a href="/">Início</a>
+        <a href="/#solucoes">Soluções</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-label="Abrir menu" id="menuBtn">Menu</button>
+    </div>
+  </header>
+
+  <main>
+<section class="article-hero"><div class="container article-hero-inner">
+<div class="eyebrow"><span class="dot"></span> Bases de Conhecimento com Método · Parte 7</div>
+<h1>Como manter uma base de conhecimento atualizada, consistente e confiável?</h1>
+<p class="lead">Uma base de conhecimento não permanece confiável sozinha. Aprenda a controlar versões, revisar informações e acompanhar mudanças no dia a dia.</p>
+<p class="article-meta">Publicado por Intellih Tecnologia · 1º de dezembro de 2026 · Leitura de 10 minutos</p>
+</div></section>
+<section class="article-wrap"><div class="container"><article class="article-content">
+<p>Uma empresa organiza seus documentos, seleciona fontes confiáveis, monta uma base de conhecimento e começa a utilizá-la no atendimento. Tudo funciona bem. Mas, alguns meses depois, uma regra muda, um serviço deixa de existir ou uma política é substituída. <strong>Quem garante que a base continuará apresentando a informação correta?</strong></p>
+<p>Essa pergunta marca uma mudança de perspectiva: <strong>construir uma base de conhecimento é um projeto; mantê-la confiável é um processo contínuo.</strong> A qualidade não depende apenas da organização inicial. Depende de saber quem responde por cada informação, como alterações são aprovadas, quando versões antigas deixam de circular e como os erros são identificados.</p>
+<p>Na <a href="/blog/como-construir-primeira-base-de-conhecimento-exemplo-pratico">Parte 6 da série Bases de Conhecimento com Método</a>, criamos uma primeira base com registros fictícios da Clínica Aurora e disponibilizamos uma <a href="/blog/modelo-base-conhecimento-intellih.csv">planilha para adaptação</a>. Agora vamos fazer essa base sobreviver às mudanças do dia a dia.</p>
+<div class="callout"><p><strong>Princípio central:</strong> uma base confiável não é aquela que nunca muda. É aquela em que as mudanças são identificadas, aprovadas, aplicadas e verificadas de modo rastreável.</p></div>
+
+<h2>1. Por que uma base bem construída pode perder a confiabilidade?</h2>
+<p>Informações empresariais têm ritmos de mudança diferentes. Um endereço de atendimento pode permanecer estável por anos; horários, preços, procedimentos e regras comerciais podem mudar várias vezes no mesmo período.</p>
+<p>Os problemas mais comuns aparecem quando:</p>
+<ul>
+<li>um procedimento é alterado, mas a base continua com a versão anterior;</li>
+<li>duas equipes passam a manter respostas diferentes para a mesma pergunta;</li>
+<li>um registro não tem responsável pela validação;</li>
+<li>informações pendentes são publicadas como se tivessem sido aprovadas;</li>
+<li>documentos arquivados continuam aparecendo nos resultados de busca;</li>
+<li>o sistema de IA consulta um índice que não foi atualizado depois da alteração da fonte.</li>
+</ul>
+<p>Uma resposta incorreta nem sempre indica que o modelo de IA inventou alguma coisa. Às vezes ele reproduz com fidelidade um registro que a empresa deveria ter atualizado.</p>
+
+<h2>2. Estabeleça uma fonte oficial e um responsável por assunto</h2>
+<p>O primeiro passo para manter a consistência é definir <strong>qual fonte prevalece quando existem versões divergentes</strong>. Para horários, pode ser o sistema oficial de agenda. Para políticas de atendimento, um documento aprovado pela coordenação. Para formas de pagamento, uma tabela validada pela área financeira.</p>
+<p>A base de conhecimento pode apresentar essas informações em um formato mais fácil de consultar, mas deve conservar o vínculo com sua origem. Se houver conflito, o processo precisa indicar quem pode resolver a divergência — não deixar que cada pessoa escolha a versão que parece mais plausível.</p>
+<p>Para cada registro, defina pelo menos:</p>
+<ul>
+<li><strong>Responsável pelo conteúdo:</strong> pessoa ou área que conhece e confirma a regra;</li>
+<li><strong>Fonte oficial:</strong> documento, sistema ou procedimento que fundamenta a orientação;</li>
+<li><strong>Responsável pela publicação:</strong> quem atualiza a base depois da aprovação;</li>
+<li><strong>Público autorizado:</strong> quem pode consultar a informação.</li>
+</ul>
+<p>Em uma operação pequena, a mesma pessoa pode desempenhar mais de uma função. O essencial é tornar a responsabilidade explícita, inclusive quando alguém estiver ausente.</p>
+
+<h2>3. Crie um ciclo de vida para cada registro</h2>
+<p>Uma base operacional precisa distinguir informação disponível de informação ainda não validada. Uma sequência simples pode funcionar mesmo em uma planilha:</p>
+<ol>
+<li><strong>Rascunho:</strong> o registro foi criado ou alterado, mas não está pronto para uso.</li>
+<li><strong>Em revisão:</strong> o conteúdo aguarda conferência de fonte, contexto, vigência ou autorização.</li>
+<li><strong>Aprovado:</strong> foi validado por quem tem competência para isso e pode ser publicado para o público definido.</li>
+<li><strong>Arquivado:</strong> foi substituído ou deixou de ser aplicável à operação atual.</li>
+</ol>
+<p>É importante que o status tenha consequências reais. Um registro marcado como “em revisão” não deve ser apresentado por um assistente como orientação vigente. E um documento “arquivado” pode precisar ser preservado por razões históricas ou de retenção, sem continuar disponível na busca operacional.</p>
+<p><strong>Arquivar, retirar da consulta e excluir definitivamente são ações diferentes.</strong> A decisão sobre guarda ou eliminação deve respeitar as obrigações aplicáveis à organização e aos dados envolvidos.</p>
+
+<h2>4. Combine revisões periódicas com alertas de mudança</h2>
+<p>Uma data de revisão é útil, mas não resolve tudo. Se uma política mudar hoje, não faz sentido esperar o próximo trimestre para atualizar uma resposta utilizada diariamente.</p>
+<p>Adote dois mecanismos complementares:</p>
+<ul>
+<li><strong>Revisão programada:</strong> conferência periódica conforme o risco e a frequência de mudança de cada assunto;</li>
+<li><strong>Revisão por evento:</strong> atualização iniciada quando houver mudança de política, serviço, horário, preço, equipe, legislação aplicável ou outro fato relevante.</li>
+</ul>
+<p>Não existe uma periodicidade única adequada a todas as bases. Informações voláteis podem exigir verificação frequente; procedimentos estáveis podem ser revisados em intervalos maiores. O critério deve considerar <strong>probabilidade de mudança, impacto de erro e volume de uso</strong>.</p>
+<p>Quando uma revisão vencer, isso não prova automaticamente que a informação ficou incorreta; sinaliza que sua validade precisa ser confirmada. Para conteúdos de alto risco, o processo pode exigir restrição temporária até a validação.</p>
+
+<h2>5. Clínica Aurora: o que acontece quando uma regra muda?</h2>
+<p>No exemplo fictício da Clínica Aurora, a base inicial contém o registro <strong>AUR-REM-003</strong>, referente a remarcações de sessões. Na versão anterior da política, a regra geral considerava solicitações com pelo menos 24 horas de antecedência, com encaminhamento de exceções à coordenação.</p>
+<p>Agora imagine que a coordenação <strong>decida alterar a regra geral para 48 horas</strong>. Essa mudança é apenas uma simulação didática; não representa uma política real de atendimento.</p>
+<p>A operação correta não seria simplesmente editar uma frase na planilha. Um fluxo de mudança deveria considerar:</p>
+<ol>
+<li><strong>Registrar a solicitação:</strong> o que mudou, por quê e a partir de quando a nova política será válida;</li>
+<li><strong>Confirmar a aprovação:</strong> qual responsável autorizou a nova regra e sua comunicação;</li>
+<li><strong>Atualizar o registro oficial:</strong> manter a regra, as condições e as exceções juntas;</li>
+<li><strong>Controlar a versão:</strong> identificar a nova versão e retirar a anterior da consulta vigente;</li>
+<li><strong>Propagar a mudança:</strong> revisar FAQ, mensagens padronizadas, materiais internos e eventuais índices utilizados pelo assistente;</li>
+<li><strong>Testar:</strong> verificar se as consultas retornam a regra válida e não a orientação antiga.</li>
+</ol>
+<div class="callout">
+<p><strong>Exemplo de controle de alteração — Clínica Aurora</strong></p>
+<p><strong>Registro:</strong> AUR-REM-003<br>
+<strong>Evento:</strong> mudança da política de remarcação<br>
+<strong>Versão anterior:</strong> v2 — regra geral de 24 horas<br>
+<strong>Nova versão:</strong> v3 — regra geral de 48 horas, após aprovação simulada<br>
+<strong>Responsável:</strong> coordenação administrativa<br>
+<strong>Condição para publicação:</strong> política aprovada, data de vigência definida e canais dependentes atualizados<br>
+<strong>Verificação:</strong> testes de perguntas sobre prazos, exceções e versão vigente</p>
+</div>
+<p>Se a nova política ainda não estiver aprovada, o registro deve continuar em revisão. Não é correto antecipar sua publicação apenas porque alguém comunicou informalmente que a regra provavelmente mudará.</p>
+
+<h2>6. Evite que versões antigas continuem sendo encontradas</h2>
+<p>O controle de versões precisa alcançar os lugares onde a informação é usada. Atualizar um documento em uma pasta não garante que um PDF antigo, uma resposta copiada ou um índice de recuperação tenham sido corrigidos.</p>
+<p>Uma estratégia inicial é manter <strong>um registro vigente por orientação operacional</strong>, vinculado à fonte aprovada, e registrar suas revisões em um histórico de mudanças. Referências e etiquetas podem permitir que o mesmo conteúdo seja localizado por diferentes categorias sem duplicar a regra.</p>
+<p>Quando existir uma aplicação com RAG, o cuidado se estende ao processo de indexação. A organização deve verificar se versões substituídas deixaram de ser retornadas nas consultas operacionais, se novos trechos foram indexados e se os filtros de acesso continuam funcionando.</p>
+<p>Esse comportamento não é automático em todas as ferramentas. Dependendo da arquitetura, será necessário reprocessar documentos, atualizar metadados, remover entradas antigas ou reconstruir índices.</p>
+
+<h2>7. Uma rotina simples de governança para equipes pequenas</h2>
+<p>O processo não precisa começar com software corporativo complexo. Para uma base pequena, é possível estabelecer uma rotina enxuta de acompanhamento:</p>
+<div style="overflow-x:auto;max-width:100%;margin:20px 0">
+<table style="width:100%;min-width:680px;border-collapse:collapse;font-size:.91rem">
+<thead><tr>
+<th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Momento</th>
+<th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Verificação</th>
+<th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Resultado esperado</th>
+</tr></thead><tbody>
+<tr><td style="padding:10px;border-bottom:1px solid #e8e8e8">Quando uma regra muda</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Fonte, aprovação, data de vigência e conteúdos afetados</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Nova versão publicada e anterior retirada da consulta</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #e8e8e8">Em uma conferência regular</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Pendências, revisões vencidas e informações mais consultadas</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Lista de ações com responsáveis e prioridades</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #e8e8e8">Após atualização relevante</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Busca, exceções, permissões e respostas de teste</td><td style="padding:10px;border-bottom:1px solid #e8e8e8">Evidência de que a versão correta é consultada</td></tr>
+<tr><td style="padding:10px">Quando surge um erro</td><td style="padding:10px">Fonte, registro, processo de publicação e sistema de busca</td><td style="padding:10px">Correção registrada e causa investigada</td></tr>
+</tbody></table></div>
+<p>Uma pessoa pode fazer a triagem semanal das pendências; a confirmação do conteúdo, entretanto, deve continuar com quem tem autoridade sobre cada assunto. Em equipes maiores ou processos críticos, controles mais formais podem ser necessários.</p>
+
+<h2>8. Que indicadores ajudam a saber se a base continua saudável?</h2>
+<p>Não basta contar quantos documentos foram cadastrados. Uma base grande pode conter muitas informações sem validade confirmada. Indicadores mais úteis são aqueles que revelam problemas de manutenção e de uso.</p>
+<ul>
+<li><strong>Registros sem responsável:</strong> quantas orientações não possuem alguém definido para validá-las?</li>
+<li><strong>Revisões pendentes:</strong> quantos conteúdos ultrapassaram o prazo previsto de conferência?</li>
+<li><strong>Divergências identificadas:</strong> quantos conflitos entre fontes aguardam resolução?</li>
+<li><strong>Tempo de atualização:</strong> quanto tempo decorre entre uma mudança aprovada e sua disponibilização para consulta?</li>
+<li><strong>Falhas em perguntas de teste:</strong> quantas respostas ainda usam versões antigas ou ignoram exceções importantes?</li>
+</ul>
+<p>Esses indicadores não precisam de uma ferramenta sofisticada no início. O valor está em permitir decisões: priorizar o que deve ser corrigido, designar responsáveis e verificar se as alterações realmente funcionaram.</p>
+
+<h2>9. Se a IA der uma resposta errada, onde investigar?</h2>
+<p>Quando um assistente responde incorretamente, é tentador modificar o prompt. Às vezes isso pode ajudar, mas a investigação deve separar possibilidades diferentes:</p>
+<ol>
+<li><strong>Erro na fonte:</strong> a informação oficial já estava incorreta ou desatualizada;</li>
+<li><strong>Erro na curadoria:</strong> a fonte correta não foi incorporada ou o registro perdeu uma condição relevante;</li>
+<li><strong>Erro na atualização:</strong> a base foi corrigida, mas o índice de busca continuou com a versão antiga;</li>
+<li><strong>Erro na recuperação:</strong> a informação correta existe, mas não foi encontrada ou selecionada;</li>
+<li><strong>Erro na geração:</strong> o modelo recebeu a informação adequada, mas a interpretou ou apresentou incorretamente.</li>
+</ol>
+<p>Cada causa exige uma ação diferente. Corrigir apenas a resposta visível pode esconder um problema que continuará afetando outras perguntas.</p>
+<p>Para conteúdos restritos ou pessoais, também verifique se as permissões foram aplicadas antes da recuperação e da exibição. Um campo marcado como “interno” em uma planilha não é, por si só, um controle técnico de segurança.</p>
+
+<h2>Exercício prático: implemente um controle de revisão em cinco registros</h2>
+<p>Se você acompanhou a <a href="/blog/como-construir-primeira-base-de-conhecimento-exemplo-pratico">Parte 6</a>, pode retomar o <a href="/blog/modelo-base-conhecimento-intellih.csv">modelo CSV gratuito</a>. Ele já contém campos como responsável, status, versão, última validação, próxima revisão e próxima ação.</p>
+<p>Escolha cinco registros do seu negócio e execute este roteiro:</p>
+<ol>
+<li>Identifique a fonte oficial e confirme quem pode aprovar cada informação;</li>
+<li>Preencha o status atual e a data da última validação, sem inventar datas;</li>
+<li>Defina a próxima revisão segundo o risco e a frequência de mudanças;</li>
+<li>Simule uma alteração em uma regra e documente o impacto sobre registros e canais relacionados;</li>
+<li>Verifique quais versões devem permanecer disponíveis e quais devem sair da consulta;</li>
+<li>Teste três perguntas antes e depois da alteração, incluindo uma pergunta sobre uma exceção.</li>
+</ol>
+<p>Para registrar as mudanças, adicione uma aba ou tabela de histórico com: <strong>ID do registro, versão anterior, nova versão, descrição da alteração, data de vigência, solicitante, aprovador e resultado da verificação</strong>.</p>
+<div class="callout"><p><strong>Critério de sucesso:</strong> outra pessoa deve conseguir identificar qual regra está vigente, quem a aprovou, o que mudou e onde verificar se a atualização chegou aos canais de consulta.</p></div>
+
+<h2>Próximo artigo: conectar a base a um assistente de IA</h2>
+<p>Com uma base organizada e um processo de manutenção estabelecido, podemos avançar para a integração com um assistente. Na Parte 8, discutiremos o que acontece entre a pergunta do usuário, a recuperação do conteúdo e a resposta produzida pelo modelo.</p>
+<p>Antes disso, vale preservar uma conclusão desta etapa: <strong>uma base confiável depende menos de acumular documentos e mais de manter decisões, fontes e responsabilidades claras ao longo do tempo.</strong></p>
+<div class="cta-box"><h2>Conhecimento confiável exige método de manutenção</h2><p>A Intellih ajuda empresas a estruturar informações e processos que sustentem aplicações de inteligência artificial com maior controle, rastreabilidade e clareza.</p><a class="btn btn-primary" href="/#contato">Converse com a Intellih</a></div></article>
+<div class="article-nav"><a class="btn btn-light" href="/blog/como-construir-primeira-base-de-conhecimento-exemplo-pratico">Artigo anterior da série</a><a class="btn btn-light" href="/blog/">Voltar para o blog</a></div>
+</div></section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Intellih Tecnologia</strong>
+        <p style="margin: 6px 0 0;">Soluções com IA para facilitar rotinas, organizar informações e transformar oportunidades em resultado.</p>
+        <p style="margin: 6px 0 0;">© <span id="year"></span> Intellih. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="socials" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/intellih.tecnologia" target="_blank" rel="noopener" aria-label="Instagram da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/intellih-tecnologia" target="_blank" rel="noopener" aria-label="LinkedIn da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 10h4v11H3V10Zm7 0h3.8v1.5h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V21H10V10Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@IntellihTecnologia" target="_blank" rel="noopener" aria-label="YouTube da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.55 3.6 12 3.6 12 3.6s-7.55 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.85.5 9.4.5 9.4.5s7.55 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/chat-widget.js"></script>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const year = document.getElementById('year');
+
+    year.textContent = new Date().getFullYear();
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
