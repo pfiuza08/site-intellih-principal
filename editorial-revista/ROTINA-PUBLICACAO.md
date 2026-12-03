@@ -6,8 +6,12 @@
 4. Executar `node editorial-revista/gerar-listagens.mjs --check` e `python3 editorial-revista/validar_catalogo.py` para conferir consistência. Fazer commit único com catálogo, artigos, imagens e arquivos gerados. Confirmar implantação na Vercel.
 5. Não editar manualmente listagens geradas; alterações de layout devem ser feitas nos templates ou CSS. Não executar o antigo build.py de prévia em produção.
 
-A busca continua restrita à página exibida. O índice global de busca é uma etapa posterior. O gerador é executado antes de cada commit editorial; o pipeline atual da Vercel foi preservado.
+A busca global usa o índice `public/revista/assets/indice-busca.json` e a página `/revista/busca`, ambos atualizados pelo gerador. O gerador é executado antes de cada commit editorial; o pipeline atual da Vercel foi preservado.
 
 ## Layout das editorias
 
-O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática e a busca global continuam etapas separadas.
+O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática continua uma etapa separada.
+
+## Busca global
+
+O gerador cria um índice leve (sem duplicação por editoria) a partir do catálogo e a página de busca, com `noindex,follow` e fora do sitemap. O motor pesquisa no navegador títulos, resumos, rótulos, palavras-chave e variantes editoriais; não indexa o corpo integral nem exige serviços externos. O app.js conecta a busca do cabeçalho à página de resultados. Artigos antigos que só carregam analytics.js recebem o app.js por um carregador independente de consentimento; isso não inicia medição. A página de busca não carrega GA4, evitando transmitir consultas ao Analytics. Manter esses arquivos em cada publicação.

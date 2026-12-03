@@ -1,3 +1,9 @@
+// Compatibilidade de navegação: artigos antigos que só carregam este arquivo
+// também precisam do app.js. Independente da escolha de medição; não envia dados.
+(function(){
+  if(!/^\/revista\/artigos\//.test(location.pathname)||document.querySelector('script[src="/revista/assets/app.js"]'))return;
+  const script=document.createElement('script');script.src='/revista/assets/app.js';document.head.appendChild(script);
+})();
 (function () {
   'use strict';
 

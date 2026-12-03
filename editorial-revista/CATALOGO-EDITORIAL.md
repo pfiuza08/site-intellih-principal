@@ -16,3 +16,7 @@ O corpo dos artigos, H1, metadados SEO completos, fontes, créditos integrais e 
 ## Fluxo editorial
 
 Consultar ROTINA-PUBLICACAO.md. O novo gerador de listagens (`gerar-listagens.mjs`) usa este catálogo e os templates em `templates/`. Executar antes de cada publicação. Cada página contém até 12 artigos, o carrossel da home contém até cinco e o sitemap inclui as páginas numeradas. O HTML integral de cada artigo continua intacto. Não usar o build.py legado sobre produção.
+
+## Índice de busca
+
+`gerar-listagens.mjs` também gera `public/revista/assets/indice-busca.json` e `public/revista/busca.html`. O índice é derivado exclusivamente do catálogo, com um registro por slug. Consulte a rotina de publicação.

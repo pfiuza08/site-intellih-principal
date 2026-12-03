@@ -8,45 +8,41 @@
   }
   const menu = document.querySelector('[data-menu-toggle]');
   const nav = document.querySelector('[data-primary-nav]');
-  const searchToggle = document.querySelector('[data-search-toggle]');
-  const panel = document.querySelector('[data-search-panel]');
-  const form = document.querySelector('[data-search-form]');
-  const input = form?.querySelector('input');
-  const cards = Array.from(document.querySelectorAll('[data-search-card]'));
-  const empty = document.querySelector('[data-search-empty]');
-  // Sem cards pesquisáveis (artigos e editorias vazias), não exibir uma busca inoperante.
-  if (!cards.length) {
-    searchToggle?.remove();
-    panel?.remove();
-  }
   if (menu && nav) {
     menu.addEventListener('click', () => {
       const opened = nav.classList.toggle('open');
       menu.setAttribute('aria-expanded', String(opened));
     });
-    nav.addEventListener('click', (e) => {
+    nav.addEventListener('click', e => {
       if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }
     });
   }
-  if (cards.length && searchToggle && panel) {
-    searchToggle.addEventListener('click', () => {
+  const toggle = document.querySelector('[data-search-toggle]');
+  const panel = document.querySelector('[data-search-panel]');
+  const form = document.querySelector('[data-search-form]');
+  const input = form?.querySelector('input');
+  // Compatibilidade com o cabeçalho dos artigos publicados antes da busca global.
+  if (form && input) {
+    form.action = '/revista/busca';
+    form.method = 'get';
+    input.name = 'q';
+    input.maxLength = 200;
+    input.placeholder = 'Busque em toda a Revista';
+    const label = form.querySelector('label');
+    if (label) label.textContent = 'Buscar em todo o acervo da Revista';
+    const hint = panel?.querySelector('.search-hint');
+    if (hint) hint.textContent = 'Pesquise títulos, assuntos e palavras-chave em todas as editorias.';
+  }
+  if (toggle && panel && form) {
+    toggle.addEventListener('click', () => {
       const opened = panel.classList.toggle('open');
-      searchToggle.setAttribute('aria-expanded', String(opened));
-      if (opened) panel.querySelector('input')?.focus();
+      toggle.setAttribute('aria-expanded', String(opened));
+      if (opened) input?.focus();
     });
+    panel.addEventListener('keydown', e => {
+      if(e.key === 'Escape') { panel.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.focus(); }
+    });
+  } else if (toggle) {
+    toggle.addEventListener('click', () => { location.href = '/revista/busca'; });
   }
-  function filter() {
-    if (!input || !cards.length) return;
-    const query = input.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-    let count = 0;
-    for (const card of cards) {
-      const hay = (card.dataset.search || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      const shown = hay.includes(query);
-      card.hidden = !shown;
-      if (shown) count++;
-    }
-    if (empty) empty.style.display = count ? 'none' : 'block';
-  }
-  form?.addEventListener('submit', e => { e.preventDefault(); filter(); document.querySelector('[data-collection]')?.scrollIntoView({behavior:'smooth'}); });
-  input?.addEventListener('input', filter);
 })();

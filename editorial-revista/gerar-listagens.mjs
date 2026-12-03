@@ -36,6 +36,36 @@ function editorialLayout(html, section, name, group, pageRows, n, total, definit
  if(!/<main id="conteudo">[\s\S]*?<\/main>/.test(html))throw Error("Template principal ausente "+section);
  return html.replace(/<main id="conteudo">[\s\S]*?<\/main>/,()=>main);
 }
+function globalSearchMarkup(html){
+ return html.replace(/<form data-search-form\b[^>]*>/g,'<form data-search-form role="search" action="/revista/busca" method="get">')
+ .replace(/<input id="busca"[^>]*>/g,'<input id="busca" name="q" type="search" placeholder="Busque em toda a Revista" autocomplete="off" maxlength="200">')
+ .replace(/Buscar artigos exibidos nesta página/g,"Buscar em todo o acervo da Revista")
+ .replace(/<p class="search-hint">[\s\S]*?<\/p>/g,'<p class="search-hint">Pesquise títulos, assuntos e palavras-chave em todas as editorias.</p>');
+}
+function buildSearchIndex(cat){
+ const names=Object.fromEntries(cat.editorias.map(e=>[e.id,e.nome]));
+ const rows=cat.artigos.filter(a=>a.estado==="publicado").slice().sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em)||a.ordem_acervo-b.ordem_acervo);
+ return {versao:1,editorias:cat.editorias.map(e=>({id:e.id,nome:e.nome})),artigos:rows.map(a=>{
+   const variants=Object.values(a.variantes_editoriais||{});
+   return {slug:a.slug,url:"/revista/artigos/"+a.slug,titulo:a.card.titulo,resumo:a.card.resumo,rotulo:a.card.rotulo||"",editorias:a.editorias,nomes_editorias:a.editorias.map(e=>names[e]).filter(Boolean),publicado_em:a.publicado_em,ordem:a.ordem_acervo,imagem:a.imagem?.url||null,alt:a.imagem?.alt||"",termos:[a.card.termos_busca,...variants.flatMap(v=>[v.titulo,v.resumo,v.rotulo,v.termos_busca])].filter(Boolean).join(" ")};
+ })};
+}
+function buildSearchPage(template){
+ const main=`<main id="conteudo" class="revista-search-page"><section class="editorial-masthead"><div class="wrap"><div class="editorial-breadcrumb"><a href="/revista">Revista Intellih</a><span aria-hidden="true"> / </span><span>Busca</span></div><div class="editorial-kicker">ACERVO · REVISTA INTELLIH</div><h1>Encontre o que quer descobrir</h1><p>Pesquise em todas as editorias da Revista Intellih, dos artigos mais recentes aos mais antigos.</p></div></section><section class="wrap revista-search-body" aria-label="Busca no acervo"><form id="revista-search-form" class="revista-global-form" action="/revista/busca" method="get" role="search"><label for="revista-q">O que você procura?</label><div class="revista-search-input"><input id="revista-q" name="q" type="search" placeholder="Ex.: Marte, inteligência artificial, oceanos" maxlength="200" autocomplete="off"><button type="submit">Buscar</button></div><div class="revista-search-filters"><div><label for="revista-editoria">Editoria</label><select id="revista-editoria" name="editoria"><option value="">Todas as editorias</option></select></div><div><label for="revista-ordem">Ordenar por</label><select id="revista-ordem" name="ordem"><option value="relevancia">Relevância</option><option value="recentes">Mais recentes</option></select></div></div></form><div class="divider-title revista-search-results-heading"><h2>Resultados</h2><span id="revista-search-status" class="meta" role="status" aria-live="polite">Carregando o acervo…</span></div><div id="revista-search-results" class="revista-search-results" aria-busy="true"></div><div id="revista-search-pagination" class="revista-pagination" hidden></div><noscript><p>A busca precisa de JavaScript. Você também pode <a href="/revista">navegar pelo acervo paginado</a>.</p></noscript></section></main>`;
+ let html=globalSearchMarkup(template)
+ .replace(/<meta name="robots" content="[^"]*">/,'<meta name="robots" content="noindex,follow">')
+ .replace(/<title>[\s\S]*?<\/title>/,'<title>Buscar artigos | Revista Intellih</title>')
+ .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,'$1Pesquise artigos em todas as editorias da Revista Intellih."')
+ .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,'$1Buscar artigos | Revista Intellih"')
+ .replace(/(<link rel="canonical" href=")[^"]*"/,'$1https://www.intellih.com.br/revista/busca"')
+ .replace(/(<meta property="og:url" content=")[^"]*"/,'$1https://www.intellih.com.br/revista/busca"')
+ .replace(/ class="active" aria-current="page"/g,"")
+ .replace(/<main id="conteudo">[\s\S]*?<\/main>/,()=>main)
+ .replace(/<script src="\/revista\/assets\/analytics\.js" defer><\/script>/,'<script src="/revista/assets/busca.js" defer></script>')
+ .replace(/ · <button type="button" data-analytics-settings>Preferências de medição<\/button>/,"");
+ if(!html.includes('id="revista-search-results"')||!html.includes('/revista/assets/busca.js')||html.includes("<!-- REVISTA:GRID -->"))throw Error("Busca template inválido");
+ return html;
+}
 function generate(cat,templates,oldSitemap){
  const PAGE=12, BASE="https://www.intellih.com.br", PREFIX="public/revista/";
  const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -100,13 +130,15 @@ function generate(cat,templates,oldSitemap){
       if(cardLinks.join("|")!==pageRows.map(href).join("|"))throw Error("Cards incorretos "+canonical);
       if(primary&&((html.match(/<article class="feature-slide(?: is-active)?"/g)||[]).length!==Math.min(5,rows.length)))throw Error("Carrossel inválido");
       if(total>1&&n<total&&!html.includes(`href="${path(section,n+1)}"`))throw Error("Link de paginação ausente");
-      out[file(section,n)]=html;listUrls.push(canonical);
+      out[file(section,n)]=globalSearchMarkup(html);listUrls.push(canonical);
    }
  }
  const prior=Object.fromEntries([...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
  const links=[...listUrls.map(url=>[url,latestDate]),...rows.map(a=>[a.url,prior[a.url]||a.publicado_em])];
  if(new Set(links.map(x=>x[0])).size!==links.length)throw Error("Sitemap duplicado");
  out["public/sitemap-revista.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+links.map(([url,date])=>`  <url><loc>${h(url)}</loc><lastmod>${h(date)}</lastmod></url>`).join("\n")+'\n</urlset>\n';
+ out["public/revista/assets/indice-busca.json"]=JSON.stringify(buildSearchIndex(cat))+"\n";
+ out["public/revista/busca.html"]=buildSearchPage(templates.archive);
  return {out,stats,urls:links.length,articleCount:rows.length};
 }
 const cat=JSON.parse(read('editorial-revista/conteudo/catalogo.json'));
