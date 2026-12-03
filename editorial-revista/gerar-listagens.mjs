@@ -5,6 +5,37 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+function editorialLayout(html, section, name, group, pageRows, n, total, definitions, navHtml){
+ const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const displayDate=s=>s.split("-").reverse().join("/");
+ const descriptions={
+ "ciencia":"O que a pesquisa revela sobre o Universo, a Terra e as grandes perguntas da ciência.",
+ "tecnologia":"Engenharia, invenções e tecnologias que transformam a maneira como vivemos.",
+ "natureza":"Animais, plantas, oceanos e os fenômenos que revelam a diversidade da Terra.",
+ "cultura":"História, patrimônio, arte e ideias que ajudam a compreender as sociedades.",
+ "inteligencia-artificial":"Fundamentos, pesquisas, aplicações e limites da inteligência artificial.",
+ "parece-inventado":"Fatos que parecem impossíveis, explicados com evidências, contexto e curiosidade."
+ };
+ const special=section==="parece-inventado";
+ const count=group.length;
+ const full= n===1;
+ const lastDate=group[0]?.publicado_em;
+ const browse=definitions.map(e=>`<a href="/revista/editorias/${esc(e.id)}"${e.id===section?' class="is-current" aria-current="page"':""}>${esc(e.nome)}</a>`).join("");
+ const cover=(a,index)=>{
+   const variant=a.variantes_editoriais?.[section], d=variant?{...a.card,...variant}:a.card;
+   let figure=variant?.html_figura||a.imagem.html_figura;
+   if(!figure||/<a(?:\s|>)/i.test(figure))throw Error("Figura inválida "+a.slug);
+   const lead=full&&index===0;
+   const secondary=full&&pageRows.length===12&&index>0&&index<3;
+   figure=figure.replace(/<img\b[^>]*>/gi,tag=>tag.replace(/\s(?:loading|fetchpriority)="[^"]*"/gi,"").replace(/>$/,` loading="${lead?"eager":"lazy"}"${lead?' fetchpriority="high"':""}>`));
+   const search=[d.termos_busca,d.titulo,d.resumo,d.rotulo].filter(Boolean).join(" ");
+   return `<a class="story-card" href="/revista/artigos/${esc(a.slug)}" data-search-card data-search="${esc(search)}" data-published="${esc(a.publicado_em)}"${lead?' data-editorial-featured="true"':secondary?' data-editorial-secondary="true"':""}>${figure}<div class="editorial-card-copy">${lead?'<span class="editorial-feature-label">ÚLTIMA PUBLICAÇÃO</span>':""}<span class="eyebrow">${esc(d.rotulo||name)}</span><h3>${esc(d.titulo)}</h3><p>${esc(d.resumo)}</p><div class="editorial-card-meta"><time datetime="${esc(a.publicado_em)}">${displayDate(a.publicado_em)}</time>${d.meta?`<span>${esc(d.meta)}</span>`:""}</div>${lead?'<span class="editorial-read">Ler artigo <span aria-hidden="true">↗</span></span>':""}</div></a>`;
+ };
+ const start=(n-1)*12+1,end=Math.min(n*12,count);
+ const main=`<main id="conteudo" class="editorial-page editorial-${esc(section)}"><section class="editorial-masthead${full?"":" editorial-masthead-compact"}" aria-labelledby="editorial-title"><div class="wrap"><div class="editorial-breadcrumb"><a href="/revista">Revista Intellih</a><span aria-hidden="true"> / </span><span>${esc(name)}</span></div><div class="editorial-masthead-grid"><div><div class="editorial-kicker">${special?"ESPECIAL · REVISTA INTELLIH":"EDITORIA · REVISTA INTELLIH"}</div><h1 id="editorial-title">${esc(name)}${n>1?` <span class="editorial-page-number">· Página ${n}</span>`:""}</h1><p>${esc(descriptions[section]||name)}</p></div><div class="editorial-masthead-meta"><strong>${count}</strong><span>${count===1?"artigo publicado":"artigos publicados"}</span>${lastDate?`<small>Atualizado em <time datetime="${esc(lastDate)}">${displayDate(lastDate)}</time></small>`:""}</div></div></div></section><div class="editorial-browse"><nav class="wrap" aria-label="Explore outras editorias">${browse}</nav></div><section class="collection editorial-collection"><div class="wrap" data-collection><div class="divider-title editorial-section-title"><div><span class="editorial-kicker">${full?"DO MAIS RECENTE AO MAIS ANTIGO":"ACERVO EDITORIAL"}</span><h2>${full?"Últimas publicações":"Mais publicações"}</h2></div><span class="meta">${count?`${start}–${end} de ${count} artigos`:"Nenhum artigo publicado"}</span></div><div class="cards editorial-cards${full&&pageRows.length?" editorial-cards-featured":""}">${pageRows.map(cover).join("")}</div><p class="search-empty" data-search-empty>Nenhum artigo desta página corresponde à busca.</p>${navHtml}<div class="editorial-endnote"><span>Revista Intellih · Conhecimento com contexto e evidências.</span><a href="/revista">Ver todas as publicações ↗</a></div></div></section></main>`;
+ if(!/<main id="conteudo">[\s\S]*?<\/main>/.test(html))throw Error("Template principal ausente "+section);
+ return html.replace(/<main id="conteudo">[\s\S]*?<\/main>/,()=>main);
+}
 function generate(cat,templates,oldSitemap){
  const PAGE=12, BASE="https://www.intellih.com.br", PREFIX="public/revista/";
  const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -57,7 +88,11 @@ function generate(cat,templates,oldSitemap){
       if(primary)html=html.replace("<!-- REVISTA:LEAD -->",slides(rows)).replace(/edição de \d{2}\/\d{2}\/\d{4} · \d+ artigos/,`edição de ${latestDate.split("-").reverse().join("/")} · ${rows.length} artigos`);
       html=html.replace(/<span class="meta">\d+ (?:leituras|artigo\(s\))<\/span>/,`<span class="meta">${group.length} artigos no acervo</span>`);
       if(!html.includes("<!-- REVISTA:GRID -->"))throw Error("Template missing marker "+section);
+      if(section==="home"){
       html=html.replace("<!-- REVISTA:GRID -->",`<div class="cards">${pageRows.map(a=>card(a,section)).join("")}</div>${navigation(section,n,total,group.length)}`);
+      }else{
+         html=editorialLayout(html,section,name,group,pageRows,n,total,cat.editorias,navigation(section,n,total,group.length));
+      }
       if(section==="home"&&!primary)html=html.replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${h(`Acervo da Revista Intellih, página ${n}. Explore os artigos publicados em ordem cronológica.`)}">`);
       html=html.replace("A busca filtra os artigos exibidos nesta página. A busca em todo o acervo ficará para a próxima etapa.","A busca filtra os artigos desta página. Use a paginação abaixo para explorar outras publicações.");
       if(!html.includes(`rel="canonical" href="${canonical}"`))throw Error("Canonical incorreto "+canonical);
@@ -81,6 +116,6 @@ const check=process.argv.includes('--check');
 let differences=[];
 for(const [name,content] of Object.entries(result.out)){const dest=path.join(ROOT,name);if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,'utf8')!==content)differences.push(name);}else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content,'utf8');}}
 // Remove apenas páginas numeradas geradas que ficaram fora do catálogo (em caso de redução).
-const dirs=['public/revista/pagina',...cat.editorias.map(e=>'public/revista/editorias/'+e.id+'/pagina')];for(const dir of dirs){const abs=path.join(ROOT,dir);if(!fs.existsSync(abs))continue;for(const name of fs.readdirSync(abs)){if(/^\\d+\\.html$/.test(name)&&!(dir+'/'+name in result.out)){if(check)differences.push(dir+'/'+name);else fs.unlinkSync(path.join(abs,name));}}}
+const dirs=['public/revista/pagina',...cat.editorias.map(e=>'public/revista/editorias/'+e.id+'/pagina')];for(const dir of dirs){const abs=path.join(ROOT,dir);if(!fs.existsSync(abs))continue;for(const name of fs.readdirSync(abs)){if(/^\d+\.html$/.test(name)&&!(dir+'/'+name in result.out)){if(check)differences.push(dir+'/'+name);else fs.unlinkSync(path.join(abs,name));}}}
 console.log(JSON.stringify({artigos:result.articleCount,listagens:result.stats,urls_sitemap:result.urls},null,2));
 if(differences.length){console.error('Listagens fora de sincronia:',differences);process.exitCode=1;}
