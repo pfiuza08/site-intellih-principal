@@ -91,6 +91,20 @@ def main():
     for e in ids:
         expected = [a["slug"] for a in rows if e in a["editorias"]]
         check_group(e, expected, PUBLIC / "editorias" / (e + ".html"), PUBLIC / "editorias" / e / "pagina")
+    active = taxonomy.get("paginas_ativas", [])
+    require(len(active) == len(set(active)) and set(active).issubset(theme_ids), "Temas ativos inválidos")
+    thematic_urls = {"https://www.intellih.com.br/revista/temas"}
+    require((PUBLIC / "temas.html").is_file(), "Diretório de temas ausente")
+    for t in active:
+        expected = [a["slug"] for a in rows if t in a["temas"]]
+        require(bool(expected), f"{t}: tema ativo vazio")
+        check_group(t, expected, PUBLIC / "temas" / (t + ".html"), PUBLIC / "temas" / t / "pagina")
+        thematic_urls.add("https://www.intellih.com.br/revista/temas/" + t)
+        for n in range(2, (len(expected)+page_size-1)//page_size + 1):
+            thematic_urls.add(f"https://www.intellih.com.br/revista/temas/{t}/pagina/{n}")
+    sitemap_all = [n.text for n in ET.parse(ROOT / "public/sitemap-revista.xml").getroot().findall("{*}url/{*}loc") if n.text]
+    thematic_found = [u for u in sitemap_all if u == "https://www.intellih.com.br/revista/temas" or "/revista/temas/" in u]
+    require(set(thematic_found) == thematic_urls and len(thematic_found) == len(thematic_urls), "Sitemap temático divergente")
     search_index = json.loads((PUBLIC / "assets/indice-busca.json").read_text(encoding="utf-8"))
     indexed = search_index["artigos"]
     require([a["slug"] for a in indexed] == slugs, "Índice de busca diverge do catálogo")

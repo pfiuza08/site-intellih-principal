@@ -262,3 +262,23 @@
 .revista-search-empty h3{margin:0 0 8px;font:700 24px Georgia,serif}
 .revista-search-empty a,.revista-search-body noscript a{color:#9b3e0a;text-decoration:underline}
 @media(max-width:600px){.revista-global-form{padding:16px}.revista-search-filters{grid-template-columns:1fr;gap:10px}.revista-search-input button{padding:10px 13px}.revista-search-result{grid-template-columns:110px minmax(0,1fr);gap:13px}.revista-search-copy h3{font-size:20px}.revista-search-copy p{font-size:13px}.revista-search-thumb{aspect-ratio:1}.revista-search-results-heading .meta{text-align:right}.revista-search-body{padding-top:22px;padding-bottom:40px}}
+
+/* Coleções temáticas transversais: navegação e cartões sem duplicação de artigos. */
+.topic-home{background:#f7f3ee;padding:30px 0 38px;border-top:1px solid #e3dcd5}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.topic-tile{display:flex;flex-direction:column;min-width:0;padding:19px 20px;border:1px solid #ded5cb;border-top:3px solid #c44b04;border-radius:7px;background:#fff;color:#24211e;transition:border-color .2s,transform .2s}
+.topic-tile:hover{border-color:#b7815f;transform:translateY(-2px)}
+.topic-tile-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#9b3e0a}
+.topic-tile h3{font:700 clamp(20px,2vw,26px)/1.14 Georgia,serif;margin:10px 0 8px;overflow-wrap:anywhere}
+.topic-tile p{font-size:13px;line-height:1.5;color:#655e58;margin:0 0 16px}
+.topic-tile-link{margin-top:auto;font-size:12px;font-weight:800;color:#9b3e0a}
+.topic-note{font-size:14px;color:#675f58;line-height:1.6;margin-top:24px}
+.topic-editorial-strip{border-bottom:1px solid #e4ded8;padding:16px 0;background:#faf8f5}
+.topic-editorial-strip .wrap{display:flex;align-items:baseline;gap:12px 20px;flex-wrap:wrap}
+.topic-editorial-strip h2{font-size:13px;font-weight:800;margin:0;color:#2b2520}
+.topic-editorial-strip nav{display:flex;gap:7px 13px;flex-wrap:wrap;align-items:center}
+.topic-editorial-strip a{font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#60564e}
+.topic-editorial-strip a.topic-all-link{font-weight:800;color:#9b3e0a}
+.topic-page .editorial-masthead-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topic-grid{grid-template-columns:minmax(0,1fr)}.topic-tile{padding:15px 16px}.topic-home{padding:25px 0 30px}.topic-home .divider-title a{white-space:normal;text-align:right}.topic-editorial-strip .wrap{gap:8px}}

@@ -10,7 +10,7 @@ A busca global usa o índice `public/revista/assets/indice-busca.json` e a pági
 
 ## Layout das editorias
 
-O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática está implementada no catálogo; as páginas temáticas serão uma etapa posterior.
+O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática está implementada no catálogo; as coleções temáticas publicadas são geradas automaticamente.
 
 ## Busca global
 
@@ -18,4 +18,7 @@ O gerador cria um índice leve (sem duplicação por editoria) a partir do catá
 
 ## Classificação temática
 
-Ao registrar um artigo, escolher `tema_principal` e até dois temas complementares do vocabulário em `taxonomia.temas`. Manter o principal como primeiro elemento da lista `temas`. Consultar `TAXONOMIA-EDITORIAL.md`. O gerador e o validador verificam a classificação; o índice de busca incorpora os nomes dos temas. Não criar subeditorias automaticamente.
+Ao registrar um artigo, escolher `tema_principal` e até dois temas complementares do vocabulário em `taxonomia.temas`. Manter o principal como primeiro elemento da lista `temas`. Consultar `TAXONOMIA-EDITORIAL.md`. O gerador e o validador verificam a classificação; o índice de busca incorpora os nomes dos temas. Não ativar novos temas automaticamente.
+
+## Páginas temáticas
+O catálogo contém `taxonomia.paginas_ativas`: IDs explicitamente aprovados para publicação, cada qual com `introducao_editorial`. Ativar apenas após revisão de coerência e volume (referência: oito artigos). Uma vez publicado, o tema continua ativo para preservar sua URL; a remoção exige decisão editorial e tratamento de redirecionamentos. O gerador atualiza o diretório /revista/temas, as coleções paginadas (12 por página), a navegação temática da capa e das primeiras páginas das editorias, e o sitemap. Os artigos mantêm URL canônica original, sem cópias. Não editar as páginas geradas manualmente.

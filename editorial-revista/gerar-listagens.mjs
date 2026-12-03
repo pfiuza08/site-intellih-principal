@@ -77,6 +77,75 @@ function buildSearchPage(template){
  if(!html.includes('id="revista-search-results"')||!html.includes('/revista/assets/busca.js')||html.includes("<!-- REVISTA:GRID -->"))throw Error("Busca template inválido");
  return html;
 }
+function renderTopics(cat,template,out){
+ const ROOT="public/revista/", BASE="https://www.intellih.com.br",PAGE=12;
+ const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const rows=cat.artigos.filter(a=>a.estado==="publicado").slice().sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em)||a.ordem_acervo-b.ordem_acervo);
+ const definitions=new Map(cat.taxonomia.temas.map(t=>[t.id,t]));
+ const active=cat.taxonomia.paginas_ativas||[];
+ if(new Set(active).size!==active.length||active.some(id=>!definitions.has(id)||!definitions.get(id).introducao_editorial))throw Error("Páginas temáticas inválidas");
+ const groups=active.map(id=>({t:definitions.get(id),articles:rows.filter(a=>a.temas.includes(id))}));
+ if(groups.some(g=>!g.articles.length))throw Error("Tema ativo vazio; revisar antes de publicar.");
+ const url=(id,n=1)=>"/revista/temas/"+id+(n>1?"/pagina/"+n:"");
+ const files={},urls=[],stats={};
+ const overview="/revista/temas";
+ const date=s=>s.split("-").reverse().join("/");
+ const groupCard=g=>`<a class="topic-tile" href="${url(g.t.id)}"><span class="topic-tile-label">TEMA · ${g.articles.length} artigos</span><h3>${h(g.t.nome)}</h3><p>${h(g.t.descricao)}</p><span class="topic-tile-link">Explorar tema ↗</span></a>`;
+ function topicNav(current){
+   return `<div class="editorial-browse"><nav class="wrap" aria-label="Navegação por temas"><a href="${overview}"${!current?' class="is-current" aria-current="page"':""}>Todos os temas</a>${groups.map(g=>`<a href="${url(g.t.id)}"${current===g.t.id?' class="is-current" aria-current="page"':""}>${h(g.t.nome)}</a>`).join("")}</nav></div>`;
+ }
+ function shell(main,title,description,canonical){
+   let html=template.replace(/<title>[\s\S]*?<\/title>/,`<title>${h(title)}</title>`).replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,(_,p)=>p+h(description)+'"').replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,(_,p)=>p+h(title)+'"').replace(/(<link rel="canonical" href=")[^"]*"/,(_,p)=>p+BASE+canonical+'"').replace(/(<meta property="og:url" content=")[^"]*"/,(_,p)=>p+BASE+canonical+'"').replace(/ class="active" aria-current="page"/g,"").replace(/<main id="conteudo">[\s\S]*?<\/main>/,()=>main);
+   html=html.replace(/<form data-search-form\b[^>]*>/g,'<form data-search-form role="search" action="/revista/busca" method="get">').replace(/<input id="busca"[^>]*>/g,'<input id="busca" name="q" type="search" placeholder="Busque em toda a Revista" autocomplete="off" maxlength="200">').replace(/Buscar artigos exibidos nesta página/g,"Buscar em todo o acervo da Revista").replace(/<p class="search-hint">[\s\S]*?<\/p>/g,'<p class="search-hint">Pesquise títulos, assuntos e palavras-chave em todas as editorias.</p>');
+   if(!html.includes('rel="canonical" href="'+BASE+canonical+'"')||html.includes("<!-- REVISTA:GRID -->")||!html.includes('content="index,follow"'))throw Error("Metadados temáticos inválidos "+canonical);
+   return html;
+ }
+ function mast(name,desc,tail="",id=""){
+   return `<section class="editorial-masthead"><div class="wrap"><div class="editorial-breadcrumb"><a href="/revista">Revista Intellih</a><span aria-hidden="true"> / </span>${id?`<a href="${overview}">Temas</a><span aria-hidden="true"> / </span><span>${h(name)}</span>`:'<span>Temas</span>'}</div><div class="editorial-masthead-grid"><div><span class="editorial-kicker">EXPLORE POR TEMA · REVISTA INTELLIH</span><h1>${h(name)}${tail}</h1><p>${h(desc)}</p></div></div></div></section>`;
+ }
+ function card(a,i,n){
+   const d=a.card,lead=i===0&&n===1;
+   let fig=a.imagem.html_figura;
+   if(!fig||/<a(?:\s|>)/i.test(fig))throw Error("Figura inválida "+a.slug);
+   fig=fig.replace(/<img\b[^>]*>/gi,t=>t.replace(/\s(?:loading|fetchpriority)="[^"]*"/gi,"").replace(/>$/,` loading="${lead?"eager":"lazy"}"${lead?' fetchpriority="high"':""}>`));
+   return `<a class="story-card" href="/revista/artigos/${h(a.slug)}" data-published="${h(a.publicado_em)}"${lead?' data-editorial-featured="true"':""}>${fig}<div class="editorial-card-copy">${lead?'<span class="editorial-feature-label">ÚLTIMA PUBLICAÇÃO</span>':""}<span class="eyebrow">${h(d.rotulo)}</span><h3>${h(d.titulo)}</h3><p>${h(d.resumo)}</p><div class="editorial-card-meta"><time datetime="${h(a.publicado_em)}">${date(a.publicado_em)}</time>${d.meta?`<span>${h(d.meta)}</span>`:""}</div>${lead?'<span class="editorial-read">Ler artigo ↗</span>':""}</div></a>`;
+ }
+ function pagination(id,n,total,count){
+   if(total===1)return "";
+   const visible=[...new Set([1,total,n-2,n-1,n,n+1,n+2].filter(p=>p>=1&&p<=total))].sort((a,b)=>a-b);
+   let nums="",last=0;for(const p of visible){if(last&&p-last>1)nums+='<span class="page-ellipsis">…</span>';nums+=p===n?`<span class="page-current" aria-current="page">${p}</span>`:`<a href="${url(id,p)}" aria-label="Página ${p}">${p}</a>`;last=p;}
+   return `<nav class="revista-pagination" aria-label="Paginação do tema"><p class="page-summary">Página ${n} de ${total} · ${(n-1)*PAGE+1}–${Math.min(n*PAGE,count)} de ${count} artigos</p><div class="page-links">${n>1?`<a href="${url(id,n-1)}" rel="prev">‹ Anterior</a>`:""}${nums}${n<total?`<a href="${url(id,n+1)}" rel="next">Próxima ›</a>`:""}</div></nav>`;
+ }
+ const intro="Uma forma de navegar pelo conhecimento além das editorias. Explore coleções de artigos sobre assuntos que atravessam ciência, tecnologia, natureza, cultura e inteligência artificial.";
+ const directory=`<main id="conteudo" class="editorial-page topic-page">${mast("Explore por tema",intro)}${topicNav("")}<section class="collection"><div class="wrap"><div class="divider-title"><h2>Temas disponíveis</h2><span class="meta">${groups.length} coleções</span></div><div class="topic-grid">${groups.map(groupCard).join("")}</div><p class="topic-note">Os temas reúnem artigos de diferentes editorias. Novas coleções serão publicadas conforme o acervo crescer.</p></div></section></main>`;
+ files[ROOT+"temas.html"]=shell(directory,"Explore por tema | Revista Intellih",intro,overview);urls.push(BASE+overview);
+ for(const g of groups){
+   const count=g.articles.length,total=Math.ceil(count/PAGE),id=g.t.id;stats[id]={artigos:count,paginas:total};
+   for(let n=1;n<=total;n++){
+     const current=g.articles.slice((n-1)*PAGE,n*PAGE);
+     const title=g.t.nome+(n>1?" — Página "+n:"")+" | Revista Intellih";
+     const desc=n===1?g.t.introducao_editorial:g.t.descricao+" Página "+n+" de "+total+" da coleção temática.";
+     const main=`<main id="conteudo" class="editorial-page topic-page">${mast(g.t.nome,g.t.introducao_editorial,n>1?` <span class="editorial-page-number">· Página ${n}</span>`:"",id)}${topicNav(id)}<section class="collection editorial-collection"><div class="wrap"><div class="divider-title editorial-section-title"><div><span class="editorial-kicker">DO MAIS RECENTE AO MAIS ANTIGO</span><h2>${n===1?"Artigos sobre o tema":"Mais artigos sobre o tema"}</h2></div><span class="meta">${(n-1)*PAGE+1}–${Math.min(n*PAGE,count)} de ${count} artigos</span></div><div class="cards editorial-cards">${current.map((a,i)=>card(a,i,n)).join("")}</div>${pagination(id,n,total,count)}<div class="editorial-endnote"><a href="${overview}">← Explorar outros temas</a><a href="/revista">Ver todas as publicações ↗</a></div></div></section></main>`;
+     const html=shell(main,title,desc,url(id,n));
+     const matches=[...html.matchAll(/<a class="story-card" href="\/revista\/artigos\/([^"]+)"/g)].map(m=>m[1]);
+     if(matches.join("|")!==current.map(a=>a.slug).join("|")||new Set(matches).size!==matches.length||n<total&&!html.includes('href="'+url(id,n+1)+'"'))throw Error("Paginação temática inválida "+id);
+     files[ROOT+"temas/"+id+(n===1?".html":"/pagina/"+n+".html")]=html;urls.push(BASE+url(id,n));
+   }
+ }
+ // Integrate the directory on the front page and link only relevant published themes from each section.
+ const homePath=ROOT+"index.html";
+ const homeBlock=`<section class="section topic-home" data-topic-discovery><div class="wrap"><div class="divider-title"><h2>Explore por tema</h2><a href="${overview}">Todos os temas ↗</a></div><div class="topic-grid">${groups.map(groupCard).join("")}</div></div></section>`;
+ if(!out[homePath]?.includes('<section class="section section-cream" data-collection>'))throw Error("Âncora de temas na capa ausente");
+ out[homePath]=out[homePath].replace(/<section class="section topic-home" data-topic-discovery>[\s\S]*?<\/section>/,"").replace('<section class="section section-cream" data-collection>',homeBlock+'<section class="section section-cream" data-collection>');
+ for(const e of cat.editorias){
+   const p=ROOT+"editorias/"+e.id+".html";
+   const links=groups.map(g=>({g,n:g.articles.filter(a=>a.editorias.includes(e.id)).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||a.g.t.id.localeCompare(b.g.t.id)).map(({g})=>`<a href="${url(g.t.id)}">${h(g.t.nome)}</a>`).join("");
+   const block=`<section class="topic-editorial-strip" data-topic-discovery><div class="wrap"><h2>Explore por tema</h2><nav aria-label="Temas relacionados">${links}<a class="topic-all-link" href="${overview}">Todos os temas ↗</a></nav></div></section>`;
+   if(!out[p]?.includes('<section class="collection editorial-collection">'))throw Error("Âncora de editoria ausente "+e.id);
+   out[p]=out[p].replace(/<section class="topic-editorial-strip" data-topic-discovery>[\s\S]*?<\/section>/,"").replace('<section class="collection editorial-collection">',block+'<section class="collection editorial-collection">');
+ }
+ return {files,urls,stats};
+}
 function generate(cat,templates,oldSitemap){
  validateTaxonomy(cat);
  const PAGE=12, BASE="https://www.intellih.com.br", PREFIX="public/revista/";
@@ -145,6 +214,8 @@ function generate(cat,templates,oldSitemap){
       out[file(section,n)]=globalSearchMarkup(html);listUrls.push(canonical);
    }
  }
+ const thematic=renderTopics(cat,templates.archive,out);
+ Object.assign(out,thematic.files);listUrls.push(...thematic.urls);stats.temas=thematic.stats;
  const prior=Object.fromEntries([...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
  const links=[...listUrls.map(url=>[url,latestDate]),...rows.map(a=>[a.url,prior[a.url]||a.publicado_em])];
  if(new Set(links.map(x=>x[0])).size!==links.length)throw Error("Sitemap duplicado");
@@ -160,6 +231,6 @@ const check=process.argv.includes('--check');
 let differences=[];
 for(const [name,content] of Object.entries(result.out)){const dest=path.join(ROOT,name);if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,'utf8')!==content)differences.push(name);}else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content,'utf8');}}
 // Remove apenas páginas numeradas geradas que ficaram fora do catálogo (em caso de redução).
-const dirs=['public/revista/pagina',...cat.editorias.map(e=>'public/revista/editorias/'+e.id+'/pagina')];for(const dir of dirs){const abs=path.join(ROOT,dir);if(!fs.existsSync(abs))continue;for(const name of fs.readdirSync(abs)){if(/^\d+\.html$/.test(name)&&!(dir+'/'+name in result.out)){if(check)differences.push(dir+'/'+name);else fs.unlinkSync(path.join(abs,name));}}}
+const dirs=['public/revista/pagina',...cat.editorias.map(e=>'public/revista/editorias/'+e.id+'/pagina'),...(cat.taxonomia.paginas_ativas||[]).map(id=>'public/revista/temas/'+id+'/pagina')];for(const dir of dirs){const abs=path.join(ROOT,dir);if(!fs.existsSync(abs))continue;for(const name of fs.readdirSync(abs)){if(/^\d+\.html$/.test(name)&&!(dir+'/'+name in result.out)){if(check)differences.push(dir+'/'+name);else fs.unlinkSync(path.join(abs,name));}}}
 console.log(JSON.stringify({artigos:result.articleCount,listagens:result.stats,urls_sitemap:result.urls},null,2));
 if(differences.length){console.error('Listagens fora de sincronia:',differences);process.exitCode=1;}

@@ -3040,12 +3040,14 @@
       {
         "id": "astronomia-espaco",
         "nome": "Astronomia e espaço",
-        "descricao": "Corpos celestes, cosmologia, observações astronômicas e exploração espacial."
+        "descricao": "Corpos celestes, cosmologia, observações astronômicas e exploração espacial.",
+        "introducao_editorial": "Das fases da Lua às galáxias distantes, acompanhe observações astronômicas, missões espaciais e explicações sobre os fenômenos do Universo. Uma seleção de artigos que aproxima a pesquisa astronômica do cotidiano."
       },
       {
         "id": "fisica-quimica",
         "nome": "Física e química",
-        "descricao": "Fenômenos físicos, matéria, moléculas, energia e propriedades de materiais."
+        "descricao": "Fenômenos físicos, matéria, moléculas, energia e propriedades de materiais.",
+        "introducao_editorial": "Por que a luz se curva? Como materiais resistem ao tempo? Explore fenômenos da matéria, da energia e das moléculas, com explicações que conectam conceitos fundamentais a pesquisas e aplicações."
       },
       {
         "id": "saude-medicina",
@@ -3060,7 +3062,8 @@
       {
         "id": "biodiversidade",
         "nome": "Biodiversidade",
-        "descricao": "Animais, plantas, fungos, microrganismos, espécies e suas características."
+        "descricao": "Animais, plantas, fungos, microrganismos, espécies e suas características.",
+        "introducao_editorial": "Conheça espécies, adaptações e interações que revelam a diversidade da vida. Dos organismos microscópicos aos grandes animais e plantas, explore descobertas e desafios de conservação."
       },
       {
         "id": "ecologia-conservacao",
@@ -3070,7 +3073,8 @@
       {
         "id": "geologia",
         "nome": "Geologia e geociências",
-        "descricao": "Rochas, relevo, crateras, vulcanismo, processos geológicos e riscos geofísicos."
+        "descricao": "Rochas, relevo, crateras, vulcanismo, processos geológicos e riscos geofísicos.",
+        "introducao_editorial": "Investigue como rochas, vulcões, impactos, erosão e outros processos moldam paisagens na Terra e em outros planetas. Conheça também fenômenos geológicos e os riscos associados a eles."
       },
       {
         "id": "clima-meteorologia",
@@ -3095,7 +3099,8 @@
       {
         "id": "computacao-conectividade",
         "nome": "Computação e conectividade",
-        "descricao": "Computadores, software, simulação, redes, satélites de comunicação e infraestrutura digital."
+        "descricao": "Computadores, software, simulação, redes, satélites de comunicação e infraestrutura digital.",
+        "introducao_editorial": "Entenda os computadores, redes, softwares e sistemas de comunicação que sustentam o mundo digital. Explore desde cabos submarinos e satélites até simulações e infraestrutura computacional."
       },
       {
         "id": "energia-mobilidade",
@@ -3120,7 +3125,8 @@
       {
         "id": "ia-aplicacoes",
         "nome": "Pesquisa e aplicações de IA",
-        "descricao": "Métodos, ferramentas, experimentos científicos e aplicações concretas de IA."
+        "descricao": "Métodos, ferramentas, experimentos científicos e aplicações concretas de IA.",
+        "introducao_editorial": "Como pesquisadores e profissionais utilizam inteligência artificial na prática? Conheça experiências em ciência, saúde, meio ambiente e tecnologia, distinguindo resultados demonstrados de possibilidades ainda em investigação."
       },
       {
         "id": "ia-confiabilidade",
@@ -3137,6 +3143,14 @@
         "nome": "Segurança e privacidade digital",
         "descricao": "Vulnerabilidades, proteção de dados, privacidade e segurança de sistemas digitais."
       }
+    ],
+    "paginas_ativas": [
+      "astronomia-espaco",
+      "fisica-quimica",
+      "ia-aplicacoes",
+      "biodiversidade",
+      "computacao-conectividade",
+      "geologia"
     ]
   }
 }
