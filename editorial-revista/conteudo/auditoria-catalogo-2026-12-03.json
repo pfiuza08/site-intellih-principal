@@ -1,0 +1,29 @@
+{
+  "revisao_origem": "d27a9fe0df827d36b162cdd579b8e72d0d7605bb",
+  "total_artigos": 68,
+  "total_html": 68,
+  "total_sitemap": 68,
+  "editorias": {
+    "ciencia": 38,
+    "tecnologia": 20,
+    "natureza": 17,
+    "cultura": 4,
+    "inteligencia-artificial": 16,
+    "parece-inventado": 37
+  },
+  "observacoes": [
+    {
+      "slug": "robo-escorpiao-sensor-vibracao-batss-hexapode",
+      "observacao": "Editoria principal não explicitada pelo rótulo do card; associações preservadas."
+    },
+    {
+      "slug": "alexa-echo-studio-camera-visao-computacional-2026",
+      "observacao": "Editoria principal não explicitada pelo rótulo do card; associações preservadas."
+    }
+  ],
+  "limites": [
+    "O catálogo foi reconciliado com os cards, as listagens, o sitemap e a existência dos arquivos HTML; não houve auditoria individual dos metadados SEO, licenças, fontes externas ou disponibilidade de imagens.",
+    "Os títulos e resumos dos cards não são necessariamente o H1 ou a meta description do artigo. O HTML integral mantém esses metadados e as referências.",
+    "Editoria principal nula quando o rótulo do card não permitiu identificá-la sem inferência."
+  ]
+}

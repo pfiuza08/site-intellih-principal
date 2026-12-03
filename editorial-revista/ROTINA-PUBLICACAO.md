@@ -5,3 +5,7 @@
 - A home exibe apenas os cinco primeiros cards do acervo no carrossel. O HTML inicial tem cinco slides e cinco indicadores; o JavaScript sincroniza os destaques com os cinco primeiros cards, mesmo se o HTML do carrossel estiver desatualizado. A cada lote novo, atualizar também o fallback estático (inclusive controles). Se forem publicados menos de cinco, os artigos recentes anteriores completam o grupo. Não acumular slides.
 - Atualizar `public/sitemap-revista.xml` com todas as páginas publicadas, mantendo URLs existentes. Não executar o gerador legado de prévia sobre as páginas de produção, pois ele não representa todo o acervo atual.
 - Conferir contagens, HTML, imagens, links, ordem e implantação depois de cada commit.
+
+## Catálogo central
+
+Registrar os novos artigos em `editorial-revista/conteudo/catalogo.json`. Consulte `editorial-revista/CATALOGO-EDITORIAL.md` e execute `python3 editorial-revista/validar_catalogo.py` após sincronizar as listagens. O catálogo centraliza os dados editoriais de apresentação; o HTML conserva o conteúdo integral. Não execute o gerador legado sobre a produção.
