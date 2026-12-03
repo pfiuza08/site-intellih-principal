@@ -160,3 +160,14 @@
 
 /* Paginação da Revista: links estáticos, responsivos e acessíveis. */
 .revista-pagination{margin:38px 0 0;text-align:center;border-top:1px solid var(--line);padding-top:24px}.page-summary{margin:0 0 15px;font-size:13px;color:#666}.page-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}.page-links a,.page-current,.page-ellipsis{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;padding:7px 12px;border-radius:5px;font-size:14px;font-weight:650}.page-links a{border:1px solid #d4cfca;background:#fff}.page-links a:hover{border-color:var(--accent);color:var(--accent)}.page-current{color:#fff;background:#c44b04;border:1px solid #c44b04}.page-ellipsis{padding:0;min-width:20px;color:#666}.page-heading-number{font-size:.55em;color:#6b625b;white-space:nowrap}.lead-grid .feature-media>.image-box{height:100%;width:100%;border-radius:0;aspect-ratio:auto}.lead-grid .feature-media>.image-box>picture{display:block;width:100%;height:100%}.lead-grid .feature-media>.image-box>span[role=img]{height:100%}.lead-grid .feature-media .image-box img{width:100%;height:100%}
+
+/* Carrossel da home: enquadramento 16:9 real, sem cortar ou deformar imagens simples. */
+.lead-grid .feature-carousel .feature-media{position:relative;width:100%;aspect-ratio:16/9;max-height:none;overflow:hidden;background:#111}
+.lead-grid .feature-carousel .feature-media>.image-box{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:#111}
+.lead-grid .feature-carousel .feature-media>.image-box>picture{display:block;width:100%;height:100%}
+.lead-grid .feature-carousel .feature-media>.image-box>img,
+.lead-grid .feature-carousel .feature-media>.image-box>picture>img,
+.lead-grid .feature-carousel .feature-media>img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;margin:0}
+/* Montagens e recortes editoriais deliberados mantêm o próprio enquadramento. */
+.lead-grid .feature-carousel .feature-media .atacama-cover{width:100%;height:100%;aspect-ratio:auto}
+.lead-grid .feature-carousel .feature-media .atacama-cover img{object-fit:cover}
