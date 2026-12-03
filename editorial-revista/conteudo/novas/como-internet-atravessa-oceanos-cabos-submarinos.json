@@ -1,0 +1,88 @@
+{
+  "slug": "como-internet-atravessa-oceanos-cabos-submarinos",
+  "titulo": "Como a internet atravessa os oceanos por cabos submarinos?",
+  "descricao_seo": "Entenda como fibras ópticas levam dados entre continentes, como os cabos são instalados e reparados e por que a redundância protege a internet.",
+  "subtitulo": "Entenda como fibras ópticas levam dados entre continentes, como os cabos são instalados e reparados e por que a redundância protege a internet.",
+  "categoria": "Tecnologia",
+  "editoria": "Engenharia e conectividade",
+  "formato": "Explicação",
+  "chamada": "Entenda como fibras ópticas levam dados entre continentes, como os cabos são instalados e reparados e por que a redundância protege a internet.",
+  "destaque": false,
+  "parece": true,
+  "imagem": "cabos-submarinos-oceano.svg",
+  "alt_imagem": "Ilustração de um cabo de fibra óptica no fundo do oceano com seção transversal ampliada.",
+  "credito_imagem": "Ilustração editorial original da Revista Intellih, sem escala.",
+  "credito_exibir": true,
+  "imagem_horizontal": true,
+  "leitura": "5 min",
+  "data": "2026-12-03",
+  "publicado_em": "2026-12-03",
+  "corpo": [
+    {
+      "tipo": "p",
+      "texto": "Quando enviamos uma mensagem para outro continente, a informação pode percorrer milhares de quilômetros debaixo do mar. A internet internacional depende de uma infraestrutura física que quase nunca vemos: cabos de telecomunicações instalados no fundo dos oceanos. Mesmo quando a conexão começa por Wi-Fi, parte do percurso pode ocorrer por fibra óptica."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como os dados viajam dentro de um cabo?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Um transmissor converte dados em sinais ópticos. A fibra contém um núcleo e um revestimento com índices de refração diferentes, que mantêm a luz confinada durante a propagação. Equipamentos nas estações terrestres modulam e recuperam os sinais. Diferentes comprimentos de onda podem transportar canais de informação simultaneamente, aumentando a capacidade sem exigir uma fibra para cada conexão."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por que o sinal não desaparece no meio do oceano?"
+    },
+    {
+      "tipo": "p",
+      "texto": "A luz perde intensidade ao percorrer a fibra. Em muitos sistemas de longa distância, amplificadores ópticos instalados ao longo do cabo compensam essa perda. Eles recebem energia elétrica por condutores incorporados à estrutura, alimentados a partir das estações em terra. A energia elétrica não transporta os dados: sustenta os equipamentos que permitem que o sinal óptico continue a viagem."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como um cabo é instalado no fundo do mar?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Antes da instalação, equipes estudam a topografia, a composição do fundo, as atividades marítimas e as condições ambientais. Navios especializados armazenam grandes extensões de cabo e controlam sua descida para evitar tensões excessivas. Nas áreas rasas e sujeitas à pesca ou a âncoras, o cabo pode receber armadura adicional e ser enterrado. Em águas profundas, pode repousar diretamente no leito marinho."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que acontece quando um cabo se rompe?"
+    },
+    {
+      "tipo": "p",
+      "texto": "As equipes localizam a falha, mobilizam um navio de reparo, recuperam as extremidades e substituem o trecho danificado. O tempo de recuperação depende da distância, das condições do mar, das autorizações e da disponibilidade de equipamentos. A União Internacional de Telecomunicações publicou recomendações em julho de 2026 para aumentar a resiliência desses sistemas. Uma falha não necessariamente derruba a internet de um país: redes com rotas alternativas podem redirecionar parte do tráfego. Onde há poucas rotas, o impacto tende a ser maior."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por que não substituir tudo por satélites?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Satélites são úteis em regiões remotas, navios e situações de emergência. No entanto, cabos ópticos oferecem grande capacidade agregada entre pontos terrestres. São tecnologias complementares, com diferenças de cobertura, latência, custo e escala. A escolha depende do serviço e das alternativas disponíveis."
+    },
+    {
+      "tipo": "h2",
+      "texto": "A internet tem uma geografia física"
+    },
+    {
+      "tipo": "p",
+      "texto": "A conexão digital depende de praias de aterragem, estações, rotas marítimas, navios e equipes de manutenção. A aparente invisibilidade da rede é resultado de engenharia e cooperação internacional, não da ausência de infraestrutura."
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "ITU — características dos cabos ópticos submarinos, maio de 2025",
+      "url": "https://www.itu.int/epublications/publication/itu-t-g-978-2025-05-characteristics-of-optical-fibre-submarine-cables"
+    },
+    {
+      "nome": "ITU — diretrizes de projeto, julho de 2024",
+      "url": "https://www.itu.int/epublications/publication/itu-t-g-suppl-41-2024-07-design-guidelines-for-optical-fibre-submarine-cable-systems"
+    },
+    {
+      "nome": "ITU — recomendações sobre resiliência, 10/07/2026",
+      "url": "https://www.itu.int/en/mediacentre/Pages/PR-2026-07-10-Submarine-cable-resilience-report.aspx"
+    }
+  ]
+}

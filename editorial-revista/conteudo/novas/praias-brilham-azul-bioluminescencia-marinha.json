@@ -1,0 +1,88 @@
+{
+  "slug": "praias-brilham-azul-bioluminescencia-marinha",
+  "titulo": "Por que algumas praias brilham em azul durante a noite?",
+  "descricao_seo": "Entenda a bioluminescência marinha, como dinoflagelados produzem luz azul e por que nem toda floração de algas é segura.",
+  "subtitulo": "Entenda a bioluminescência marinha, como dinoflagelados produzem luz azul e por que nem toda floração de algas é segura.",
+  "categoria": "Natureza",
+  "editoria": "Biologia marinha",
+  "formato": "Explicação",
+  "chamada": "Entenda a bioluminescência marinha, como dinoflagelados produzem luz azul e por que nem toda floração de algas é segura.",
+  "destaque": false,
+  "parece": true,
+  "imagem": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Dinoflagellate_luminescence.jpg",
+  "alt_imagem": "Fotografia real de ondas brilhando em azul em Seal Beach, Califórnia, em 2011.",
+  "credito_imagem": "makelessnoise · Wikimedia Commons · CC BY 2.0 · 08/10/2011. Fotografia sem alteração editorial.",
+  "credito_exibir": true,
+  "imagem_horizontal": true,
+  "leitura": "5 min",
+  "data": "2026-12-03",
+  "publicado_em": "2026-12-03",
+  "corpo": [
+    {
+      "tipo": "p",
+      "texto": "À noite, uma onda quebra na praia e deixa uma faixa azul luminosa. Não se trata de iluminação artificial nem de um efeito necessariamente produzido por poluição. Em algumas regiões, organismos microscópicos transformam energia química em luz, um processo conhecido como bioluminescência."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Quem produz a luz?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Entre os responsáveis estão certos dinoflagelados, organismos unicelulares do plâncton. Algumas espécies podem produzir clarões quando perturbadas pelo movimento da água. Uma onda, um remo ou a esteira de uma embarcação podem desencadear inúmeros flashes simultâneos. O fenômeno visível resulta da soma da atividade de muitas células, e não de uma única fonte luminosa."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como uma célula acende?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Em organismos bioluminescentes, moléculas envolvidas em reações químicas liberam energia na forma de luz. Em muitos dinoflagelados, a reação envolve luciferina e luciferase; estímulos mecânicos iniciam processos celulares que favorecem a emissão. A produção de luz não é igual à fluorescência, que depende da absorção de radiação externa para emitir luz."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por que o mar parece azul?"
+    },
+    {
+      "tipo": "p",
+      "texto": "A cor depende das moléculas e das condições da reação. Em muitos organismos marinhos, a emissão ocorre na faixa azul ou azul-esverdeada, que se propaga relativamente bem na água do mar. À noite, o contraste com a escuridão torna o fenômeno perceptível. Fotografias com exposições longas podem registrar mais luz do que os olhos observam instantaneamente."
+    },
+    {
+      "tipo": "h2",
+      "texto": "A luz serve para alguma coisa?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Uma hipótese ecológica para o brilho de certos dinoflagelados é que o clarão atrapalhe o predador ou atraia um predador maior, reduzindo o risco para a célula. Essas explicações são investigadas experimentalmente, mas não devem ser tratadas como uma função única comprovada para todas as espécies."
+    },
+    {
+      "tipo": "h2",
+      "texto": "É seguro nadar nessas águas?"
+    },
+    {
+      "tipo": "p",
+      "texto": "A cor por si só não identifica a espécie nem determina se há risco. Algumas florações de microalgas são inofensivas, outras podem produzir substâncias nocivas ou alterar as condições ambientais. O brilho não é um certificado de segurança: consulte alertas locais de qualidade da água antes de entrar no mar."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O fenômeno acontece toda noite?"
+    },
+    {
+      "tipo": "p",
+      "texto": "A concentração de organismos, as condições oceanográficas e o ciclo de atividade celular influenciam a intensidade. Por isso, uma praia conhecida pela bioluminescência não oferece garantia de espetáculo em uma data específica. O extraordinário está na capacidade de células microscópicas de produzir uma paisagem luminosa coletiva."
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Smithsonian Ocean — Bioluminescence",
+      "url": "https://ocean.si.edu/ocean-life/fish/bioluminescence"
+    },
+    {
+      "nome": "Smithsonian Ocean — Six ways to see ocean bioluminescence",
+      "url": "https://ocean.si.edu/ocean-life/six-ways-see-ocean-ocean-bioluminescence"
+    },
+    {
+      "nome": "Fotografia original e autoria — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Dinoflagellate_luminescence.jpg"
+    }
+  ]
+}

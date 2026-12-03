@@ -1,0 +1,92 @@
+{
+  "slug": "concreto-romano-construcoes-resistem-dois-mil-anos",
+  "titulo": "Por que algumas construções romanas resistem há quase dois mil anos?",
+  "descricao_seo": "Conheça a engenharia do concreto romano, a pesquisa sobre fragmentos de cal e autorreparação e os limites das comparações com materiais modernos.",
+  "subtitulo": "Conheça a engenharia do concreto romano, a pesquisa sobre fragmentos de cal e autorreparação e os limites das comparações com materiais modernos.",
+  "categoria": "Cultura",
+  "editoria": "Patrimônio e engenharia",
+  "formato": "Explicação",
+  "chamada": "Conheça a engenharia do concreto romano, a pesquisa sobre fragmentos de cal e autorreparação e os limites das comparações com materiais modernos.",
+  "destaque": false,
+  "parece": true,
+  "imagem": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Dome_of_the_Roman_Pantheon_from_the_inside.jpg/1280px-Dome_of_the_Roman_Pantheon_from_the_inside.jpg",
+  "alt_imagem": "Fotografia da cúpula do Panteão em Roma, com óculo central e caixotões.",
+  "credito_imagem": "Sarahhoa · Wikimedia Commons · CC BY-SA 2.0 · 04/08/2016. Imagem redimensionada.",
+  "credito_exibir": true,
+  "imagem_horizontal": true,
+  "leitura": "5 min",
+  "data": "2026-12-03",
+  "publicado_em": "2026-12-03",
+  "corpo": [
+    {
+      "tipo": "p",
+      "texto": "O Panteão de Roma preserva uma imponente cúpula construída na Antiguidade. Sua existência não significa que todos os edifícios romanos tenham resistido, mas levanta uma pergunta fascinante: que conhecimentos de materiais e construção permitiram que algumas estruturas sobrevivessem por tantos séculos?"
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que havia no concreto romano?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Os romanos usaram diferentes combinações de cal, agregados e materiais de origem vulcânica. Certos componentes ricos em sílica e alumina reagem com a cal e a água, formando produtos que contribuem para a ligação entre partículas. A formulação variava conforme a região, os recursos disponíveis e a finalidade da obra."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Fragmentos de cal: defeito ou recurso?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Em 6 de janeiro de 2023, uma equipe publicou na Science Advances uma investigação sobre a presença de inclusões de cal em amostras de concreto romano. Os pesquisadores sugeriram que a mistura a quente, com cal viva, poderia explicar características desses fragmentos. A hipótese contrasta com a interpretação de que eles seriam apenas resultado de mistura inadequada."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como uma fissura poderia se fechar?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Quando água penetra em uma fissura que intercepta uma inclusão rica em cálcio, parte do material pode se dissolver e participar de reações que precipitam minerais. A formação de novos sólidos pode obstruir pequenas aberturas. A equipe testou formulações inspiradas nesse mecanismo e observou redução da passagem de água em amostras fissuradas. Isso é evidência experimental de uma possibilidade de autorreparação, não prova de que qualquer dano estrutural se cure espontaneamente."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que Pompeia acrescentou à investigação?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Em dezembro de 2025, o MIT divulgou resultados de investigações sobre materiais encontrados em um contexto de construção preservado em Pompeia. A presença de insumos e vestígios de preparação oferece uma oportunidade rara de estudar como trabalhadores antigos organizavam as misturas. Os resultados ajudam a avaliar a hipótese da mistura a quente sem exigir que toda a produção romana tenha seguido um único método."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O concreto antigo é melhor que o moderno?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Não existe uma resposta universal. Materiais contemporâneos são projetados para exigências de resistência, prazo de cura, segurança e usos muito diferentes. Estruturas de concreto armado têm desafios próprios, como a proteção das armaduras contra corrosão. Além disso, observamos sobretudo as construções antigas que sobreviveram: as destruídas não aparecem nas fotografias atuais. Esse viés de sobrevivência limita comparações simplistas."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que podemos aprender com os romanos?"
+    },
+    {
+      "tipo": "p",
+      "texto": "A pesquisa histórica oferece hipóteses para desenvolver materiais mais duráveis e reduzir intervenções de manutenção. Mas a adoção industrial exige ensaios, normas técnicas e avaliação de impactos. O valor do patrimônio está tanto na beleza das obras quanto nas perguntas de engenharia que elas ainda inspiram."
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Seymour e colaboradores — Hot mixing: Mechanistic insights into the durability of ancient Roman concrete, Science Advances, 06/01/2023",
+      "url": "https://doi.org/10.1126/sciadv.add1602"
+    },
+    {
+      "nome": "MIT — estudo sobre a durabilidade do concreto romano, 06/01/2023",
+      "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106"
+    },
+    {
+      "nome": "MIT — investigação em Pompeia, 09/12/2025",
+      "url": "https://news.mit.edu/2025/pompeii-offers-insights-ancient-roman-building-technology-1209"
+    },
+    {
+      "nome": "Fotografia original — Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Roman_Pantheon_from_the_inside.jpg"
+    }
+  ]
+}

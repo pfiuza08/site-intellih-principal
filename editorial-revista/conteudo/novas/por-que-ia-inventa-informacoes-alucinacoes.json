@@ -1,0 +1,84 @@
+{
+  "slug": "por-que-ia-inventa-informacoes-alucinacoes",
+  "titulo": "Por que a inteligência artificial inventa informações mesmo quando parece ter certeza?",
+  "descricao_seo": "Entenda as alucinações dos modelos de linguagem, por que respostas fluentes podem conter erros e como verificar informações geradas por IA.",
+  "subtitulo": "Entenda as alucinações dos modelos de linguagem, por que respostas fluentes podem conter erros e como verificar informações geradas por IA.",
+  "categoria": "Tecnologia",
+  "editoria": "IA generativa e confiabilidade",
+  "formato": "Explicação",
+  "chamada": "Entenda as alucinações dos modelos de linguagem, por que respostas fluentes podem conter erros e como verificar informações geradas por IA.",
+  "destaque": false,
+  "parece": false,
+  "imagem": "alucinacoes-ia-verificacao.svg",
+  "alt_imagem": "Ilustração de documentos digitais com trechos destacados e uma lente que revela um erro em uma resposta de IA.",
+  "credito_imagem": "Ilustração editorial original da Revista Intellih, representação conceitual.",
+  "credito_exibir": true,
+  "imagem_horizontal": true,
+  "leitura": "5 min",
+  "data": "2026-12-03",
+  "publicado_em": "2026-12-03",
+  "corpo": [
+    {
+      "tipo": "p",
+      "texto": "Uma ferramenta de inteligência artificial pode apresentar uma referência bibliográfica inexistente, citar um número incorreto ou atribuir uma declaração à pessoa errada. A resposta pode parecer convincente porque sua redação é fluente. Essa divergência entre plausibilidade e correção é um dos problemas mais importantes no uso de modelos generativos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que é uma alucinação de IA?"
+    },
+    {
+      "tipo": "p",
+      "texto": "O termo é usado para designar conteúdo gerado incorreto ou não sustentado pelas evidências disponíveis. Pode incluir fatos falsos, citações inexistentes e afirmações que contradizem documentos fornecidos. O termo não indica que a máquina tenha uma experiência mental semelhante à humana. É uma descrição operacional de um tipo de erro."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por que o treinamento não elimina esse problema?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Modelos de linguagem aprendem regularidades a partir de grandes conjuntos de textos, ajustando parâmetros para prever unidades linguísticas. Esse processo produz representações úteis de conhecimentos e relações, mas não garante que cada afirmação gerada corresponda a um fato verificável. Quando informações são raras, ambíguas, conflitantes ou ausentes dos dados, a geração pode combinar elementos plausíveis de maneira incorreta."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por que a resposta parece tão segura?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Fluência e certeza expressa não são medidas independentes de verdade. Um modelo pode reproduzir a forma de uma resposta categórica sem ter fundamento suficiente. Uma pesquisa divulgada pela OpenAI em 5 de setembro de 2025 analisa também o papel de avaliações que premiam respostas corretas, mas tratam de modo inadequado a escolha entre responder sob incerteza e admitir desconhecimento. Os autores argumentam que incentivar palpites pode contribuir para manter o problema. Essa é uma explicação parcial, não uma teoria única para todos os erros."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Consultar documentos resolve?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Sistemas com geração aumentada por recuperação (RAG) recuperam conteúdo de bases externas e o fornecem ao modelo. Isso permite fundamentar respostas em documentos específicos, mas a recuperação pode trazer trechos irrelevantes, omitir informações essenciais ou fornecer fontes desatualizadas. O modelo ainda pode interpretar mal o material. Ferramentas de busca e execução de código podem ajudar, desde que seus resultados sejam verificados."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Como reduzir o risco no dia a dia?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Peça fontes identificáveis e confira se existem. Verifique se a referência realmente sustenta a afirmação, não apenas se o título parece pertinente. Para cálculos, use ferramentas determinísticas e examine os dados de entrada. Quando o assunto envolve decisões médicas, jurídicas ou financeiras, use fontes oficiais e profissionais qualificados. Em aplicações corporativas, teste a recuperação de documentos e a capacidade de reconhecer perguntas sem resposta antes de ampliar a automação."
+    },
+    {
+      "tipo": "h2",
+      "texto": "O que significa confiar em um sistema de IA?"
+    },
+    {
+      "tipo": "p",
+      "texto": "Confiança operacional deve resultar de evidências: testes representativos, rastreabilidade, qualidade das fontes e critérios claros de aceitação. Uma resposta bem escrita pode ser útil, mas não é garantia de precisão. O objetivo é construir um fluxo em que seja possível distinguir o que foi encontrado, o que foi inferido e o que permanece desconhecido."
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "OpenAI — Why language models hallucinate, 05/09/2025",
+      "url": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+      "nome": "NIST — Artificial Intelligence Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ]
+}
