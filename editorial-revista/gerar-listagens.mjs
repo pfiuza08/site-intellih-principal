@@ -42,12 +42,23 @@ function globalSearchMarkup(html){
  .replace(/Buscar artigos exibidos nesta página/g,"Buscar em todo o acervo da Revista")
  .replace(/<p class="search-hint">[\s\S]*?<\/p>/g,'<p class="search-hint">Pesquise títulos, assuntos e palavras-chave em todas as editorias.</p>');
 }
+function validateTaxonomy(cat){
+ const taxonomy=cat.taxonomia;
+ if(taxonomy?.versao!==1||!Array.isArray(taxonomy.temas)||!taxonomy.temas.length)throw Error("Taxonomia ausente");
+ const ids=new Set(taxonomy.temas.map(t=>t.id));
+ if(ids.size!==taxonomy.temas.length||taxonomy.temas.some(t=>!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id)||!t.nome||!t.descricao))throw Error("Taxonomia inválida");
+ for(const a of cat.artigos){
+   if(!Array.isArray(a.temas)||a.temas.length<1||a.temas.length>3||new Set(a.temas).size!==a.temas.length||a.tema_principal!==a.temas[0]||a.temas.some(t=>!ids.has(t)))throw Error("Classificação temática inválida: "+a.slug);
+ }
+}
 function buildSearchIndex(cat){
  const names=Object.fromEntries(cat.editorias.map(e=>[e.id,e.nome]));
+ const themeNames=Object.fromEntries(cat.taxonomia.temas.map(t=>[t.id,t.nome]));
  const rows=cat.artigos.filter(a=>a.estado==="publicado").slice().sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em)||a.ordem_acervo-b.ordem_acervo);
- return {versao:1,editorias:cat.editorias.map(e=>({id:e.id,nome:e.nome})),artigos:rows.map(a=>{
+ return {versao:1,editorias:cat.editorias.map(e=>({id:e.id,nome:e.nome})),temas:cat.taxonomia.temas.map(t=>({id:t.id,nome:t.nome})),artigos:rows.map(a=>{
    const variants=Object.values(a.variantes_editoriais||{});
-   return {slug:a.slug,url:"/revista/artigos/"+a.slug,titulo:a.card.titulo,resumo:a.card.resumo,rotulo:a.card.rotulo||"",editorias:a.editorias,nomes_editorias:a.editorias.map(e=>names[e]).filter(Boolean),publicado_em:a.publicado_em,ordem:a.ordem_acervo,imagem:a.imagem?.url||null,alt:a.imagem?.alt||"",termos:[a.card.termos_busca,...variants.flatMap(v=>[v.titulo,v.resumo,v.rotulo,v.termos_busca])].filter(Boolean).join(" ")};
+   const thematicNames=a.temas.map(t=>themeNames[t]);
+   return {slug:a.slug,url:"/revista/artigos/"+a.slug,titulo:a.card.titulo,resumo:a.card.resumo,rotulo:a.card.rotulo||"",editorias:a.editorias,nomes_editorias:a.editorias.map(e=>names[e]).filter(Boolean),publicado_em:a.publicado_em,ordem:a.ordem_acervo,imagem:a.imagem?.url||null,alt:a.imagem?.alt||"",tema_principal:a.tema_principal,temas:a.temas,termos:[a.card.termos_busca,...variants.flatMap(v=>[v.titulo,v.resumo,v.rotulo,v.termos_busca]),...thematicNames].filter(Boolean).join(" ")};
  })};
 }
 function buildSearchPage(template){
@@ -67,6 +78,7 @@ function buildSearchPage(template){
  return html;
 }
 function generate(cat,templates,oldSitemap){
+ validateTaxonomy(cat);
  const PAGE=12, BASE="https://www.intellih.com.br", PREFIX="public/revista/";
  const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const rows=cat.artigos.slice().sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em)||a.ordem_acervo-b.ordem_acervo);

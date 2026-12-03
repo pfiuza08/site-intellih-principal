@@ -1,0 +1,142 @@
+{
+  "data": "2026-12-03",
+  "revisao_origem": "035d242e8c7711b1796b37bb5ff07064dba536da",
+  "total_artigos": 68,
+  "total_temas": 20,
+  "associacoes": 123,
+  "temas": [
+    {
+      "id": "astronomia-espaco",
+      "nome": "Astronomia e espaço",
+      "principal": 19,
+      "total": 21
+    },
+    {
+      "id": "fisica-quimica",
+      "nome": "Física e química",
+      "principal": 3,
+      "total": 10
+    },
+    {
+      "id": "ia-aplicacoes",
+      "nome": "Pesquisa e aplicações de IA",
+      "principal": 5,
+      "total": 9
+    },
+    {
+      "id": "biodiversidade",
+      "nome": "Biodiversidade",
+      "principal": 3,
+      "total": 8
+    },
+    {
+      "id": "computacao-conectividade",
+      "nome": "Computação e conectividade",
+      "principal": 3,
+      "total": 8
+    },
+    {
+      "id": "geologia",
+      "nome": "Geologia e geociências",
+      "principal": 4,
+      "total": 8
+    },
+    {
+      "id": "clima-meteorologia",
+      "nome": "Clima e meteorologia",
+      "principal": 3,
+      "total": 7
+    },
+    {
+      "id": "oceanos-aguas",
+      "nome": "Oceanos e águas continentais",
+      "principal": 3,
+      "total": 6
+    },
+    {
+      "id": "saude-medicina",
+      "nome": "Saúde e medicina",
+      "principal": 2,
+      "total": 6
+    },
+    {
+      "id": "engenharia-infraestrutura",
+      "nome": "Engenharia e infraestrutura",
+      "principal": 1,
+      "total": 5
+    },
+    {
+      "id": "historia-arqueologia-patrimonio",
+      "nome": "História, arqueologia e patrimônio",
+      "principal": 3,
+      "total": 5
+    },
+    {
+      "id": "artes-cultura",
+      "nome": "Artes e cultura",
+      "principal": 2,
+      "total": 4
+    },
+    {
+      "id": "ecologia-conservacao",
+      "nome": "Ecologia e conservação",
+      "principal": 3,
+      "total": 4
+    },
+    {
+      "id": "economia-sociedade",
+      "nome": "Economia e sociedade",
+      "principal": 2,
+      "total": 4
+    },
+    {
+      "id": "ia-confiabilidade",
+      "nome": "Avaliação e confiabilidade da IA",
+      "principal": 3,
+      "total": 4
+    },
+    {
+      "id": "ia-fundamentos",
+      "nome": "Fundamentos de IA",
+      "principal": 2,
+      "total": 4
+    },
+    {
+      "id": "robotica",
+      "nome": "Robótica",
+      "principal": 4,
+      "total": 4
+    },
+    {
+      "id": "energia-mobilidade",
+      "nome": "Energia e mobilidade",
+      "principal": 1,
+      "total": 2
+    },
+    {
+      "id": "neurociencia",
+      "nome": "Neurociência",
+      "principal": 1,
+      "total": 2
+    },
+    {
+      "id": "seguranca-digital",
+      "nome": "Segurança e privacidade digital",
+      "principal": 1,
+      "total": 2
+    }
+  ],
+  "criterio_pagina_tematica": {
+    "minimo_artigos": 8,
+    "observacao": "Limiar indicativo de volume, não uma autorização automática de publicação; revisar coerência e qualidade antes de criar página."
+  },
+  "candidatos": [
+    "astronomia-espaco",
+    "fisica-quimica",
+    "ia-aplicacoes",
+    "biodiversidade",
+    "computacao-conectividade",
+    "geologia"
+  ],
+  "limites": "Classificação editorial com base nos títulos, resumos, rótulos e palavras-chave do catálogo; não houve releitura integral dos 68 artigos. Editorias e URLs mantidas."
+}

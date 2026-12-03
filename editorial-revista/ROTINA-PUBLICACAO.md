@@ -10,8 +10,12 @@ A busca global usa o índice `public/revista/assets/indice-busca.json` e a pági
 
 ## Layout das editorias
 
-O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática continua uma etapa separada.
+O gerador renderiza a capa de cada editoria com cabeçalho, navegação entre editorias, um destaque (primeira publicação) e os demais artigos da primeira página. O destaque conta como um dos 12 artigos, sem duplicação. Páginas seguintes usam grade uniforme. Os estilos estão no bloco `Editorias — sistema editorial responsivo` de `public/revista/assets/style.css`. A classificação temática está implementada no catálogo; as páginas temáticas serão uma etapa posterior.
 
 ## Busca global
 
 O gerador cria um índice leve (sem duplicação por editoria) a partir do catálogo e a página de busca, com `noindex,follow` e fora do sitemap. O motor pesquisa no navegador títulos, resumos, rótulos, palavras-chave e variantes editoriais; não indexa o corpo integral nem exige serviços externos. O app.js conecta a busca do cabeçalho à página de resultados. Artigos antigos que só carregam analytics.js recebem o app.js por um carregador independente de consentimento; isso não inicia medição. A página de busca não carrega GA4, evitando transmitir consultas ao Analytics. Manter esses arquivos em cada publicação.
+
+## Classificação temática
+
+Ao registrar um artigo, escolher `tema_principal` e até dois temas complementares do vocabulário em `taxonomia.temas`. Manter o principal como primeiro elemento da lista `temas`. Consultar `TAXONOMIA-EDITORIAL.md`. O gerador e o validador verificam a classificação; o índice de busca incorpora os nomes dos temas. Não criar subeditorias automaticamente.

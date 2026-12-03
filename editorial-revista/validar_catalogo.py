@@ -37,6 +37,13 @@ def read_cards(path):
 def main():
     data = json.loads((ROOT / "editorial-revista/conteudo/catalogo.json").read_text(encoding="utf-8"))
     rows = data["artigos"]
+    taxonomy = data.get("taxonomia", {})
+    themes = taxonomy.get("temas", [])
+    theme_ids = [t["id"] for t in themes]
+    require(taxonomy.get("versao") == 1 and bool(themes), "Taxonomia ausente")
+    require(len(theme_ids) == len(set(theme_ids)), "IDs de temas duplicados")
+    for t in themes:
+        require(bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", t["id"])) and bool(t.get("nome")) and bool(t.get("descricao")), "Tema inválido: " + t["id"])
     ids = [e["id"] for e in data["editorias"]]
     by_slug = {a["slug"]: a for a in rows}
     slugs = [a["slug"] for a in rows]
@@ -47,6 +54,9 @@ def main():
     require(set(slugs) == {p.stem for p in (PUBLIC / "artigos").glob("*.html")}, "HTMLs e catálogo divergem")
     for a in rows:
         s = a["slug"]
+        ts = a.get("temas", [])
+        require(isinstance(ts, list) and 1 <= len(ts) <= 3 and len(ts) == len(set(ts)) and set(ts).issubset(theme_ids), f"{s}: temas inválidos")
+        require(bool(ts) and a.get("tema_principal") == ts[0], f"{s}: tema principal inválido")
         require(bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)), f"{s}: slug inválido")
         require(a["arquivo_artigo"] == f"public/revista/artigos/{s}.html", f"{s}: arquivo inválido")
         require(a["url"] == f"https://www.intellih.com.br/revista/artigos/{s}", f"{s}: URL inválida")
@@ -81,6 +91,13 @@ def main():
     for e in ids:
         expected = [a["slug"] for a in rows if e in a["editorias"]]
         check_group(e, expected, PUBLIC / "editorias" / (e + ".html"), PUBLIC / "editorias" / e / "pagina")
+    search_index = json.loads((PUBLIC / "assets/indice-busca.json").read_text(encoding="utf-8"))
+    indexed = search_index["artigos"]
+    require([a["slug"] for a in indexed] == slugs, "Índice de busca diverge do catálogo")
+    require([t["id"] for t in search_index.get("temas", [])] == theme_ids, "Taxonomia do índice diverge")
+    for a in indexed:
+        original = by_slug.get(a["slug"])
+        require(original is not None and a.get("temas") == original.get("temas") and a.get("tema_principal") == original.get("tema_principal"), f"{a['slug']}: índice temático divergente")
     locations = [n.text for n in ET.parse(ROOT / "public/sitemap-revista.xml").getroot().findall("{*}url/{*}loc") if n.text and "/revista/artigos/" in n.text]
     require(len(locations) == len(set(locations)) and set(locations) == {a["url"] for a in rows}, "Sitemap diverge do catálogo")
     if errors:

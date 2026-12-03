@@ -20,3 +20,7 @@ Consultar ROTINA-PUBLICACAO.md. O novo gerador de listagens (`gerar-listagens.mj
 ## Índice de busca
 
 `gerar-listagens.mjs` também gera `public/revista/assets/indice-busca.json` e `public/revista/busca.html`. O índice é derivado exclusivamente do catálogo, com um registro por slug. Consulte a rotina de publicação.
+
+## Classificação temática
+
+O catálogo inclui `taxonomia.temas`, `tema_principal` e `temas`. Todos os artigos devem ter de um a três temas controlados, sem duplicação e com o principal na primeira posição. Consultar `TAXONOMIA-EDITORIAL.md`. O gerador também inclui os nomes dos temas no índice de busca.
