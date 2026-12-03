@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Gera apenas as listagens e o sitemap da Revista, a partir do catálogo. Node 18+; sem dependências.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
+function generate(cat,templates,oldSitemap){
+ const PAGE=12, BASE="https://www.intellih.com.br", PREFIX="public/revista/";
+ const h=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const rows=cat.artigos.slice().sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em)||a.ordem_acervo-b.ordem_acervo);
+ const ids=cat.editorias.map(e=>e.id);
+ const slugs=new Set(rows.map(a=>a.slug));
+ if(slugs.size!==rows.length||rows.some(a=>a.estado!=="publicado"||!a.card?.titulo||!a.card?.resumo||!a.imagem?.html_figura||!a.editorias?.length||a.editorias.some(e=>!ids.includes(e))||a.url!==BASE+"/revista/artigos/"+a.slug||!/^\d{4}-\d{2}-\d{2}$/.test(a.publicado_em)))throw Error("Catálogo inválido");
+ const href=a=>"/revista/artigos/"+a.slug;
+ const path=(section,n)=>section==="home"?(n===1?"/revista":"/revista/pagina/"+n):(n===1?"/revista/editorias/"+section:"/revista/editorias/"+section+"/pagina/"+n);
+ const file=(section,n)=>section==="home"?(n===1?PREFIX+"index.html":PREFIX+"pagina/"+n+".html"):(n===1?PREFIX+"editorias/"+section+".html":PREFIX+"editorias/"+section+"/pagina/"+n+".html");
+ function card(a,section){
+   const v=a.variantes_editoriais?.[section], d=v?{...a.card,...v}:a.card, figure=v?.html_figura||a.imagem.html_figura;
+   if(/<a(?:\s|>)/i.test(figure))throw Error("Link aninhado na figura "+a.slug);
+   return `<a class="story-card" href="${href(a)}" data-search-card data-search="${h(d.termos_busca||[d.titulo,d.resumo,d.rotulo].join(" "))}" data-published="${h(a.publicado_em)}">${figure}<span class="eyebrow">${h(d.rotulo)}</span><h3>${h(d.titulo)}</h3><p>${h(d.resumo)}</p>${d.meta?`<div class="meta">${h(d.meta)}</div>`:""}</a>`;
+ }
+ function navigation(section,n,total,count){
+   if(total===1)return "";
+   const visible=[...new Set([1,total,...Array.from({length:5},(_,i)=>n-2+i)].filter(x=>x>=1&&x<=total))].sort((a,b)=>a-b);
+   const link=(p,t,extra="")=>`<a href="${path(section,p)}" ${extra}>${t}</a>`;
+   let nums="",last=0;for(const p of visible){if(last&&p-last>1)nums+='<span class="page-ellipsis" aria-hidden="true">…</span>';nums+=p===n?`<span class="page-current" aria-current="page">${p}</span>`:link(p,p,`aria-label="Página ${p}"`);last=p;}
+   return `<nav class="revista-pagination" aria-label="Paginação do acervo"><p class="page-summary">Página ${n} de ${total} · ${((n-1)*PAGE)+1}–${Math.min(n*PAGE,count)} de ${count} artigos</p><div class="page-links">${n>1?link(n-1,"‹ Anterior",'rel="prev" class="page-direction"'):""}${nums}${n<total?link(n+1,"Próxima ›",'rel="next" class="page-direction"'):""}</div></nav>`;
+ }
+ function slides(rows){
+   const latest=rows.slice(0,5);
+   const slides=latest.map((a,i)=>{
+      const d=a.card,fig=a.imagem.html_figura;
+      // Preserve entire image-box including special montages, picture sources and styled crops.
+      const media=fig.replace(/^<figure\b[^>]*>/i,"").replace(/<\/figure>\s*$/i,"").replace(/<figcaption\b[\s\S]*?<\/figcaption>/gi,"").replace(/<span class="image-tag"[^>]*>[\s\S]*?<\/span>/gi,"").replace(/<img\b[^>]*>/gi,t=>t.replace(/\s(?:loading|fetchpriority)="[^"]*"/g,"").replace(/>$/,` loading="${i===0?"eager":"lazy"}"${i===0?' fetchpriority="high"':""}>`));
+      return `<article class="feature-slide${i===0?" is-active":""}" data-feature-slide aria-hidden="${i!==0}"><a class="feature-slide-link" href="${href(a)}"${i?' tabindex="-1"':""}><div class="feature-media">${media}</div><div class="feature-content"><span class="eyebrow">${h(d.rotulo)} · Últimas publicações</span><h2>${h(d.titulo)}</h2><p>${h(d.resumo)}</p><span class="feature-read">Ler artigo <span aria-hidden="true">↗</span></span></div></a></article>`;
+   }).join("");
+   const dots=latest.map((_,i)=>`<button type="button" class="feature-dot${i===0?" is-active":""}" data-feature-dot="${i}" aria-label="Mostrar artigo ${i+1}" aria-current="${i===0}"></button>`).join("");
+   const rail=rows.slice(5,8).map(a=>`<a class="rail-item" href="${href(a)}"><div><span class="eyebrow">${h(a.card.rotulo)}</span><h3>${h(a.card.titulo)}</h3>${a.card.meta?`<span class="meta">${h(a.card.meta)}</span>`:""}</div></a>`).join("");
+   return `<section class="wrap lead-grid" aria-label="Destaques"><div class="feature-carousel" role="region" aria-roledescription="carrossel" aria-label="Cinco artigos mais recentes"><div class="feature-slides">${slides}</div><div class="feature-controls"><button class="feature-arrow" type="button" data-feature-prev aria-label="Artigo anterior">‹</button><div class="feature-dots" aria-label="Selecionar artigo">${dots}</div><span class="feature-count" data-feature-count>1 de ${latest.length}</span><button class="feature-arrow" type="button" data-feature-next aria-label="Próximo artigo">›</button></div></div><aside class="lead-rail">${rail}<div class="rail-note"><b>O que é a Revista Intellih?</b><p>Uma seleção editorial: fatos, conceitos e descobertas com explicação e fontes.</p></div></aside></section>`;
+ }
+ const out={}, stats={}, latestDate=rows[0]?.publicado_em||"2026-12-03", listUrls=[];
+ const groups=[["home","Acervo da Revista Intellih",rows],...cat.editorias.map(e=>[e.id,e.nome,rows.filter(a=>a.editorias.includes(e.id))])];
+ for(const [section,name,group] of groups){
+   const total=Math.max(1,Math.ceil(group.length/PAGE)); stats[section]={artigos:group.length,paginas:total};
+   for(let n=1;n<=total;n++){
+      const primary=section==="home"&&n===1, t=primary?templates.home:section==="home"?templates.archive:templates[section];
+      const pageRows=group.slice((n-1)*PAGE,n*PAGE);
+      let html=t;
+      const canonical=BASE+path(section,n);
+      const title=section==="home"?(primary?"Inteligência para entender o mundo | Intellih Revista":`Acervo da Revista Intellih — Página ${n}`):`${name}${n>1?` — Página ${n}`:""} | Revista Intellih`;
+      html=html.replace(/<title>[\s\S]*?<\/title>/,`<title>${h(title)}</title>`).replace(/(<link rel="canonical" href=")[^"]*"/,`$1${canonical}"`).replace(/(<meta property="og:url" content=")[^"]*"/,`$1${canonical}"`).replace(/(<meta property="og:title" content=")[^"]*"/,`$1${h(title)}"`).replace(/(<meta name="twitter:title" content=")[^"]*"/,`$1${h(title)}"`);
+      if(n>1){
+         const desc=`${name}: página ${n} de ${total}, com publicações em ordem cronológica.`;
+         html=html.replace(/(<meta name="description" content=")[^"]*"/,`$1${h(desc)}"`).replace(/(<meta property="og:description" content=")[^"]*"/,`$1${h(desc)}"`).replace(/(<meta name="twitter:description" content=")[^"]*"/,`$1${h(desc)}"`).replace(/(<h1>)([\s\S]*?)(<\/h1>)/,(_,p,x,z)=>p+x+` <span class="page-heading-number">· Página ${n}</span>`+z);
+      }
+      if(primary)html=html.replace("<!-- REVISTA:LEAD -->",slides(rows)).replace(/edição de \d{2}\/\d{2}\/\d{4} · \d+ artigos/,`edição de ${latestDate.split("-").reverse().join("/")} · ${rows.length} artigos`);
+      html=html.replace(/<span class="meta">\d+ (?:leituras|artigo\(s\))<\/span>/,`<span class="meta">${group.length} artigos no acervo</span>`);
+      if(!html.includes("<!-- REVISTA:GRID -->"))throw Error("Template missing marker "+section);
+      html=html.replace("<!-- REVISTA:GRID -->",`<div class="cards">${pageRows.map(a=>card(a,section)).join("")}</div>${navigation(section,n,total,group.length)}`);
+      if(section==="home"&&!primary)html=html.replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${h(`Acervo da Revista Intellih, página ${n}. Explore os artigos publicados em ordem cronológica.`)}">`);
+      html=html.replace("A busca filtra os artigos exibidos nesta página. A busca em todo o acervo ficará para a próxima etapa.","A busca filtra os artigos desta página. Use a paginação abaixo para explorar outras publicações.");
+      if(!html.includes(`rel="canonical" href="${canonical}"`))throw Error("Canonical incorreto "+canonical);
+      const cardLinks=[...html.matchAll(/<a class="story-card" href="([^"]+)"/g)].map(m=>m[1]);
+      if(cardLinks.join("|")!==pageRows.map(href).join("|"))throw Error("Cards incorretos "+canonical);
+      if(primary&&((html.match(/<article class="feature-slide(?: is-active)?"/g)||[]).length!==Math.min(5,rows.length)))throw Error("Carrossel inválido");
+      if(total>1&&n<total&&!html.includes(`href="${path(section,n+1)}"`))throw Error("Link de paginação ausente");
+      out[file(section,n)]=html;listUrls.push(canonical);
+   }
+ }
+ const prior=Object.fromEntries([...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
+ const links=[...listUrls.map(url=>[url,latestDate]),...rows.map(a=>[a.url,prior[a.url]||a.publicado_em])];
+ if(new Set(links.map(x=>x[0])).size!==links.length)throw Error("Sitemap duplicado");
+ out["public/sitemap-revista.xml"]='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+links.map(([url,date])=>`  <url><loc>${h(url)}</loc><lastmod>${h(date)}</lastmod></url>`).join("\n")+'\n</urlset>\n';
+ return {out,stats,urls:links.length,articleCount:rows.length};
+}
+const cat=JSON.parse(read('editorial-revista/conteudo/catalogo.json'));
+const templates=Object.fromEntries(Object.entries({"home":"home.html","archive":"acervo.html","ciencia":"ciencia.html","tecnologia":"tecnologia.html","natureza":"natureza.html","cultura":"cultura.html","inteligencia-artificial":"inteligencia-artificial.html","parece-inventado":"parece-inventado.html"}).map(([id,name])=>[id,read('editorial-revista/templates/'+name)]));
+const result=generate(cat,templates,read('public/sitemap-revista.xml'));
+const check=process.argv.includes('--check');
+let differences=[];
+for(const [name,content] of Object.entries(result.out)){const dest=path.join(ROOT,name);if(check){if(!fs.existsSync(dest)||fs.readFileSync(dest,'utf8')!==content)differences.push(name);}else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,content,'utf8');}}
+// Remove apenas páginas numeradas geradas que ficaram fora do catálogo (em caso de redução).
+const dirs=['public/revista/pagina',...cat.editorias.map(e=>'public/revista/editorias/'+e.id+'/pagina')];for(const dir of dirs){const abs=path.join(ROOT,dir);if(!fs.existsSync(abs))continue;for(const name of fs.readdirSync(abs)){if(/^\\d+\\.html$/.test(name)&&!(dir+'/'+name in result.out)){if(check)differences.push(dir+'/'+name);else fs.unlinkSync(path.join(abs,name));}}}
+console.log(JSON.stringify({artigos:result.articleCount,listagens:result.stats,urls_sitemap:result.urls},null,2));
+if(differences.length){console.error('Listagens fora de sincronia:',differences);process.exitCode=1;}

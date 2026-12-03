@@ -1,11 +1,9 @@
 # Rotina de publicação — Revista Intellih
 
-- Manter o acervo de `public/revista/index.html` completo, com cards em ordem decrescente de publicação. Inserir os novos cards no início da grade, na ordem editorial definida para o lote. Usar `data-published="AAAA-MM-DD"` e preservar os artigos antigos.
-- Atualizar as editorias pertinentes com a mesma ordem e contagem real. Os cards são links únicos: não colocar outro elemento `<a>` dentro deles; referências clicáveis e créditos completos ficam no artigo.
-- A home exibe apenas os cinco primeiros cards do acervo no carrossel. O HTML inicial tem cinco slides e cinco indicadores; o JavaScript sincroniza os destaques com os cinco primeiros cards, mesmo se o HTML do carrossel estiver desatualizado. A cada lote novo, atualizar também o fallback estático (inclusive controles). Se forem publicados menos de cinco, os artigos recentes anteriores completam o grupo. Não acumular slides.
-- Atualizar `public/sitemap-revista.xml` com todas as páginas publicadas, mantendo URLs existentes. Não executar o gerador legado de prévia sobre as páginas de produção, pois ele não representa todo o acervo atual.
-- Conferir contagens, HTML, imagens, links, ordem e implantação depois de cada commit.
+1. Criar o HTML integral do artigo, com URL, fontes, imagem e SEO. Preservar slugs existentes.
+2. Registrar o artigo em `editorial-revista/conteudo/catalogo.json`, com data, ordem editorial, editorias, título, resumo, palavras-chave e figura do card. Manter ordem decrescente e renumerar ordem_acervo.
+3. Na raiz do repositório, executar `node editorial-revista/gerar-listagens.mjs` (Node 18+). O gerador atualiza home, seis listagens paginadas, carrossel de cinco artigos, três chamadas secundárias e sitemap. Não modifica artigos nem áreas institucionais.
+4. Executar `node editorial-revista/gerar-listagens.mjs --check` e `python3 editorial-revista/validar_catalogo.py` para conferir consistência. Fazer commit único com catálogo, artigos, imagens e arquivos gerados. Confirmar implantação na Vercel.
+5. Não editar manualmente listagens geradas; alterações de layout devem ser feitas nos templates ou CSS. Não executar o antigo build.py de prévia em produção.
 
-## Catálogo central
-
-Registrar os novos artigos em `editorial-revista/conteudo/catalogo.json`. Consulte `editorial-revista/CATALOGO-EDITORIAL.md` e execute `python3 editorial-revista/validar_catalogo.py` após sincronizar as listagens. O catálogo centraliza os dados editoriais de apresentação; o HTML conserva o conteúdo integral. Não execute o gerador legado sobre a produção.
+A busca continua restrita à página exibida. O índice global de busca é uma etapa posterior. O gerador é executado antes de cada commit editorial; o pipeline atual da Vercel foi preservado.

@@ -59,19 +59,28 @@ def main():
         require(bool(a["editorias"]) and set(a["editorias"]).issubset(ids) and len(a["editorias"]) == len(set(a["editorias"])), f"{s}: editorias inválidas")
         require(a["editoria_principal"] is None or a["editoria_principal"] in a["editorias"], f"{s}: editoria principal inválida")
         require(a["especial_parece_inventado"] == ("parece-inventado" in a["editorias"]), f"{s}: especial inconsistente")
-    home = read_cards(PUBLIC / "index.html")
-    require([s for s, _ in home] == slugs, "Home diverge do catálogo")
-    for s, d in home:
-        require(s in by_slug and d == by_slug[s]["publicado_em"], f"{s}: data da home divergente")
+    page_size = 12
+    def check_group(label, expected, first, directory):
+        total = max(1, (len(expected) + page_size - 1) // page_size)
+        found = []
+        for n in range(1, total + 1):
+            p = first if n == 1 else directory / f"{n}.html"
+            require(p.is_file(), f"{label}: página {n} ausente")
+            if not p.is_file():
+                continue
+            current = read_cards(p)
+            expected_page = expected[(n-1)*page_size:n*page_size]
+            require([s for s, _ in current] == expected_page, f"{label}: página {n} diverge")
+            found.extend(s for s, _ in current)
+            for s, d in current:
+                require(s in by_slug and d == by_slug[s]["publicado_em"], f"{label}/{s}: data divergente")
+        require(found == expected, f"{label}: acervo paginado diverge")
+        if directory.exists():
+            require({p.name for p in directory.glob("*.html") if p.stem.isdigit()} == {f"{n}.html" for n in range(2,total+1)}, f"{label}: páginas numeradas obsoletas ou ausentes")
+    check_group("home", slugs, PUBLIC / "index.html", PUBLIC / "pagina")
     for e in ids:
-        cards = read_cards(PUBLIC / "editorias" / (e + ".html"))
-        found = [s for s, _ in cards]
-        expected = {a["slug"] for a in rows if e in a["editorias"]}
-        require(len(found) == len(set(found)) and set(found) == expected, f"{e}: cards divergentes")
-        for s, d in cards:
-            require(s in by_slug and d == by_slug[s]["publicado_em"], f"{e}/{s}: data divergente")
-        ds = [d or "" for _, d in cards]
-        require(ds == sorted(ds, reverse=True), f"{e}: ordem cronológica inválida")
+        expected = [a["slug"] for a in rows if e in a["editorias"]]
+        check_group(e, expected, PUBLIC / "editorias" / (e + ".html"), PUBLIC / "editorias" / e / "pagina")
     locations = [n.text for n in ET.parse(ROOT / "public/sitemap-revista.xml").getroot().findall("{*}url/{*}loc") if n.text and "/revista/artigos/" in n.text]
     require(len(locations) == len(set(locations)) and set(locations) == {a["url"] for a in rows}, "Sitemap diverge do catálogo")
     if errors:

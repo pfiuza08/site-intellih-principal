@@ -15,10 +15,4 @@ O corpo dos artigos, H1, metadados SEO completos, fontes, créditos integrais e 
 
 ## Fluxo editorial
 
-1. Criar ou editar o artigo HTML, preservando o slug de matérias existentes.
-2. Registrar ou atualizar sua entrada em `conteudo/catalogo.json`. Manter a ordem cronológica decrescente, a ordem editorial para empates e renumerar `ordem_acervo`.
-3. Até que o gerador novo seja implementado, sincronizar a home, as editorias e o sitemap no mesmo commit. O carrossel continua limitado aos cinco artigos mais recentes.
-4. Executar `python3 editorial-revista/validar_catalogo.py` na raiz do repositório para detectar divergências.
-5. Não utilizar o gerador legado de prévia para sobrescrever as páginas de produção. Os arquivos JSON antigos permanecem como histórico, não como catálogo completo.
-
-Próxima etapa: alimentar um gerador de páginas estáticas a partir deste catálogo e implementar paginação e busca global. A centralização atual não altera o layout nem automatiza o build.
+Consultar ROTINA-PUBLICACAO.md. O novo gerador de listagens (`gerar-listagens.mjs`) usa este catálogo e os templates em `templates/`. Executar antes de cada publicação. Cada página contém até 12 artigos, o carrossel da home contém até cinco e o sitemap inclui as páginas numeradas. O HTML integral de cada artigo continua intacto. Não usar o build.py legado sobre produção.
