@@ -58,19 +58,19 @@
         "termos_busca": "Asteroide Bennu: compostos de fósforo ajudam a investigar a origem da vida Amostras trazidas pela OSIRIS-REx revelam fosfoésteres que podem ter se formado sem vida. Entenda a descoberta e seus limites. Ciência · Astrobiologia"
       },
       "imagem": {
-        "url": "/revista/assets/img/asteroide-bennu-compostos-fosforo-origem-vida.svg",
-        "alt": "Ilustração de um asteroide rochoso e de ligações químicas entre carbono, oxigênio e fósforo.",
-        "credito_card": null,
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/07/bennu-mosaic.jpg/jcr%3Acontent/renditions/cq5dam.web.1280.1280.jpeg",
+        "alt": "Mosaico fotográfico do asteroide Bennu, com sua superfície rochosa visível sobre fundo preto.",
+        "credito_card": "NASA/Goddard/University of Arizona",
         "imagens": [
           {
-            "url": "/revista/assets/img/asteroide-bennu-compostos-fosforo-origem-vida.svg",
-            "alt": "Ilustração de um asteroide rochoso e de ligações químicas entre carbono, oxigênio e fósforo.",
-            "largura": 1200,
-            "altura": 675
+            "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/07/bennu-mosaic.jpg/jcr%3Acontent/renditions/cq5dam.web.1280.1280.jpeg",
+            "alt": "Mosaico fotográfico do asteroide Bennu, com sua superfície rochosa visível sobre fundo preto.",
+            "largura": 1280,
+            "altura": 960
           }
         ],
         "imagens_fundo": [],
-        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/asteroide-bennu-compostos-fosforo-origem-vida.svg\" alt=\"Ilustração de um asteroide rochoso e de ligações químicas entre carbono, oxigênio e fósforo.\" width=\"1200\" height=\"675\" loading=\"lazy\"></div></figure>"
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/07/bennu-mosaic.jpg/jcr%3Acontent/renditions/cq5dam.web.1280.1280.jpeg\" alt=\"Mosaico fotográfico do asteroide Bennu, com sua superfície rochosa visível sobre fundo preto.\" width=\"1280\" height=\"960\" loading=\"lazy\" style=\"object-fit:contain;background:#101010\"></div></figure>"
       },
       "tema_principal": "astronomia-espaco",
       "temas": [
@@ -100,19 +100,19 @@
         "termos_busca": "Como o avião X-59 da NASA pretende voar mais rápido que o som sem um estrondo? Entenda como o formato do X-59 redistribui ondas de choque para reduzir o estrondo sônico e quais testes ainda são necessários. Tecnologia · Engenharia aeronáutica"
       },
       "imagem": {
-        "url": "/revista/assets/img/x-59-nasa-aviao-supersonico-sem-estrondo.svg",
-        "alt": "Diagrama conceitual de aeronave de nariz alongado e ondas de pressão distribuídas.",
-        "credito_card": null,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg/1280px-NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg",
+        "alt": "Fotografia lateral do X-59 em voo, destacando seu nariz alongado sobre uma paisagem desértica.",
+        "credito_card": "NASA/Jim Ross",
         "imagens": [
           {
-            "url": "/revista/assets/img/x-59-nasa-aviao-supersonico-sem-estrondo.svg",
-            "alt": "Diagrama conceitual de aeronave de nariz alongado e ondas de pressão distribuídas.",
-            "largura": 1200,
-            "altura": 675
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg/1280px-NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg",
+            "alt": "Fotografia lateral do X-59 em voo, destacando seu nariz alongado sobre uma paisagem desértica.",
+            "largura": 1280,
+            "altura": 853
           }
         ],
         "imagens_fundo": [],
-        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/x-59-nasa-aviao-supersonico-sem-estrondo.svg\" alt=\"Diagrama conceitual de aeronave de nariz alongado e ondas de pressão distribuídas.\" width=\"1200\" height=\"675\" loading=\"lazy\"></div></figure>"
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg/1280px-NASA%E2%80%99s_X-59_Flies_Cross-Country_to_Florida_%28AFRC2026-0240-005%29.jpg\" alt=\"Fotografia lateral do X-59 em voo, destacando seu nariz alongado sobre uma paisagem desértica.\" width=\"1280\" height=\"853\" loading=\"lazy\"></div></figure>"
       },
       "tema_principal": "engenharia-infraestrutura",
       "temas": [
@@ -143,19 +143,19 @@
         "termos_busca": "Como fungos e bactérias ajudam plantas a crescer quando falta nitrogênio Pesquisa revela uma associação entre raízes, fungos e bactérias que favorece a nutrição vegetal e limita o crescimento excessivo dos parceiros. Natureza · Microbiologia do solo"
       },
       "imagem": {
-        "url": "/revista/assets/img/fungos-bacterias-cooperacao-plantas-nitrogenio.svg",
-        "alt": "Ilustração em corte do solo com raízes, hifas fúngicas e bactérias próximas.",
-        "credito_card": null,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg/1280px-Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg",
+        "alt": "Micrografia de estruturas fúngicas coradas em azul nas células de uma raiz vegetal.",
+        "credito_card": "Rajarshi Rit / Wikimedia Commons — CC BY 4.0",
         "imagens": [
           {
-            "url": "/revista/assets/img/fungos-bacterias-cooperacao-plantas-nitrogenio.svg",
-            "alt": "Ilustração em corte do solo com raízes, hifas fúngicas e bactérias próximas.",
-            "largura": 1200,
-            "altura": 675
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg/1280px-Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg",
+            "alt": "Micrografia de estruturas fúngicas coradas em azul nas células de uma raiz vegetal.",
+            "largura": 1280,
+            "altura": 960
           }
         ],
         "imagens_fundo": [],
-        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/fungos-bacterias-cooperacao-plantas-nitrogenio.svg\" alt=\"Ilustração em corte do solo com raízes, hifas fúngicas e bactérias próximas.\" width=\"1200\" height=\"675\" loading=\"lazy\"></div></figure>"
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg/1280px-Vesicular_Arbuscular_Mycorrhizae_40X0031_03.jpg\" alt=\"Micrografia de estruturas fúngicas coradas em azul nas células de uma raiz vegetal.\" width=\"1280\" height=\"960\" loading=\"lazy\" style=\"object-fit:contain;background:#101010\"></div></figure>"
       },
       "tema_principal": "biodiversidade",
       "temas": [
@@ -184,19 +184,19 @@
         "termos_busca": "Como satélites ajudam a monitorar a conservação da Grande Muralha da China Estudo usa radar por satélite para investigar deformações do terreno em um trecho da muralha Ming e orientar inspeções de patrimônio. Cultura · Patrimônio e sensoriamento remoto"
       },
       "imagem": {
-        "url": "/revista/assets/img/grande-muralha-china-satelites-radar-insar-conservacao.svg",
-        "alt": "Ilustração conceitual de uma fortificação histórica sobre terreno montanhoso monitorado por radar orbital.",
-        "credito_card": null,
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Great_Wall_China_01.jpg/1280px-Great_Wall_China_01.jpg",
+        "alt": "Fotografia panorâmica das torres e fortificações da Grande Muralha percorrendo as montanhas de Jinshanling.",
+        "credito_card": "Philip Nalangan / Wikimedia Commons — CC BY 4.0",
         "imagens": [
           {
-            "url": "/revista/assets/img/grande-muralha-china-satelites-radar-insar-conservacao.svg",
-            "alt": "Ilustração conceitual de uma fortificação histórica sobre terreno montanhoso monitorado por radar orbital.",
-            "largura": 1200,
-            "altura": 675
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Great_Wall_China_01.jpg/1280px-Great_Wall_China_01.jpg",
+            "alt": "Fotografia panorâmica das torres e fortificações da Grande Muralha percorrendo as montanhas de Jinshanling.",
+            "largura": 1280,
+            "altura": 851
           }
         ],
         "imagens_fundo": [],
-        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/grande-muralha-china-satelites-radar-insar-conservacao.svg\" alt=\"Ilustração conceitual de uma fortificação histórica sobre terreno montanhoso monitorado por radar orbital.\" width=\"1200\" height=\"675\" loading=\"lazy\"></div></figure>"
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Great_Wall_China_01.jpg/1280px-Great_Wall_China_01.jpg\" alt=\"Fotografia panorâmica das torres e fortificações da Grande Muralha percorrendo as montanhas de Jinshanling.\" width=\"1280\" height=\"851\" loading=\"lazy\"></div></figure>"
       },
       "tema_principal": "historia-arqueologia-patrimonio",
       "temas": [
@@ -225,19 +225,19 @@
         "termos_busca": "BridgeRNA: como a NASA usa inteligência artificial para estudar a expressão dos genes Conheça o modelo fundamental de dados de RNA da NASA, sua arquitetura, avaliações e limitações para a pesquisa médica. Inteligência Artificial · Biologia computacional"
       },
       "imagem": {
-        "url": "/revista/assets/img/bridgerna-nasa-modelo-fundamental-ia-expressao-genica.svg",
-        "alt": "Ilustração de matriz de expressão gênica conectada a um modelo computacional e representações de amostras.",
-        "credito_card": null,
+        "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasa-launches-foundati-1.jpg",
+        "alt": "Fotografia de uma luva de traje espacial sustentando um pequeno dispositivo de órgão em chip.",
+        "credito_card": "Josh Valcarcel/NASA",
         "imagens": [
           {
-            "url": "/revista/assets/img/bridgerna-nasa-modelo-fundamental-ia-expressao-genica.svg",
-            "alt": "Ilustração de matriz de expressão gênica conectada a um modelo computacional e representações de amostras.",
-            "largura": 1200,
-            "altura": 675
+            "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasa-launches-foundati-1.jpg",
+            "alt": "Fotografia de uma luva de traje espacial sustentando um pequeno dispositivo de órgão em chip.",
+            "largura": 800,
+            "altura": 530
           }
         ],
         "imagens_fundo": [],
-        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/bridgerna-nasa-modelo-fundamental-ia-expressao-genica.svg\" alt=\"Ilustração de matriz de expressão gênica conectada a um modelo computacional e representações de amostras.\" width=\"1200\" height=\"675\" loading=\"lazy\"></div></figure>"
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"https://scx1.b-cdn.net/csz/news/800a/2026/nasa-launches-foundati-1.jpg\" alt=\"Fotografia de uma luva de traje espacial sustentando um pequeno dispositivo de órgão em chip.\" width=\"800\" height=\"530\" loading=\"lazy\"></div></figure>"
       },
       "tema_principal": "ia-aplicacoes",
       "temas": [
