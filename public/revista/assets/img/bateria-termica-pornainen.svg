@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#102b39"/><stop offset="1" stop-color="#051219"/></linearGradient><linearGradient id="heat" x2="0" y2="1"><stop stop-color="#ffd881"/><stop offset="1" stop-color="#d05b27"/></linearGradient><pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="6" cy="7" r="3" fill="#a64421" opacity=".48"/></pattern></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><g font-family="sans-serif" fill="#fcf4de"><text x="75" y="98" font-size="38" font-weight="bold">O caminho do calor em Pornainen</text>
+<g stroke="#ffae5c" stroke-width="8" fill="none"><path d="M80 348h249m-24-18 24 18-24 18M772 348h235m-23-18 23 18-23 18"/></g>
+<rect x="365" y="207" width="375" height="276" rx="31" fill="url(#heat)"/><rect x="380" y="228" width="345" height="232" rx="19" fill="url(#grain)"/><ellipse cx="552" cy="212" rx="186" ry="38" fill="#ffd99a"/>
+<path d="M375 348h50q12-90 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0h75" fill="none" stroke="#673029" stroke-width="8"/>
+<g font-size="26"><text x="75" y="292">Eletricidade</text><text x="75" y="402">Aquecimento do ar</text><text x="820" y="292">Rede de calor</text><text x="820" y="402">Água aquecida</text></g>
+<text x="553" y="540" font-size="30" text-anchor="middle">Pedra-sabão triturada</text><text x="553" y="585" font-size="23" text-anchor="middle" fill="#a6cbca">Capacidade térmica de 100 MWh</text></g></svg>
