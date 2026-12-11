@@ -37,12 +37,175 @@
   ],
   "artigos": [
     {
+      "slug": "toi-2535-b-planeta-desapareceu-transitos-tess",
+      "url": "https://www.intellih.com.br/revista/artigos/toi-2535-b-planeta-desapareceu-transitos-tess",
+      "arquivo_artigo": "public/revista/artigos/toi-2535-b-planeta-desapareceu-transitos-tess.html",
+      "estado": "publicado",
+      "publicado_em": "2026-12-11",
+      "ordem_acervo": 1,
+      "editoria_principal": "ciencia",
+      "editorias": [
+        "ciencia"
+      ],
+      "especial_parece_inventado": false,
+      "card": {
+        "titulo": "Por que o planeta TOI-2535 b desapareceu dos registros do TESS?",
+        "resumo": "Durante sete anos, os trânsitos de um gigante gasoso ficaram mais curtos até sumirem. A gravidade de um segundo planeta pode explicar a mudança.",
+        "rotulo": "Ciência · Astronomia",
+        "meta": "Reportagem · 3 min",
+        "leitura_minutos": 3,
+        "termos_busca": "Por que o planeta TOI-2535 b desapareceu dos registros do TESS? Durante sete anos, os trânsitos de um gigante gasoso ficaram mais curtos até sumirem. A gravidade de um segundo planeta pode explicar a mudança. Ciência · Astronomia exoplaneta planeta que desapareceu NASA Júpiter quente trânsito planetário órbita precessão TOI 2535 b toi 2535 b planeta desapareceu transitos tess"
+      },
+      "imagem": {
+        "url": "/revista/assets/img/transito-venus-sdo.webp",
+        "alt": "Vênus aparece como um disco escuro junto à borda do Sol durante o trânsito de 2012.",
+        "credito_card": "NASA/Goddard Space Flight Center/SDO · Trânsito de Vênus, 2012.",
+        "imagens": [
+          {
+            "url": "/revista/assets/img/transito-venus-sdo.webp",
+            "alt": "Vênus aparece como um disco escuro junto à borda do Sol durante o trânsito de 2012.",
+            "largura": 1440,
+            "altura": 810
+          }
+        ],
+        "imagens_fundo": [],
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/transito-venus-sdo.webp\" alt=\"Vênus aparece como um disco escuro junto à borda do Sol durante o trânsito de 2012.\" width=\"1440\" height=\"810\" loading=\"lazy\"></div><figcaption class=\"image-credit\">NASA/Goddard Space Flight Center/SDO · Trânsito de Vênus, 2012.</figcaption></figure>"
+      },
+      "tema_principal": "astronomia-espaco",
+      "temas": [
+        "astronomia-espaco"
+      ]
+    },
+    {
+      "slug": "elefante-etiopia-ferramentas-2-6-milhoes-anos",
+      "url": "https://www.intellih.com.br/revista/artigos/elefante-etiopia-ferramentas-2-6-milhoes-anos",
+      "arquivo_artigo": "public/revista/artigos/elefante-etiopia-ferramentas-2-6-milhoes-anos.html",
+      "estado": "publicado",
+      "publicado_em": "2026-12-11",
+      "ordem_acervo": 2,
+      "editoria_principal": "cultura",
+      "editorias": [
+        "cultura"
+      ],
+      "especial_parece_inventado": false,
+      "card": {
+        "titulo": "O que quatro cortes revelam sobre um elefante de 2,6 milhões de anos?",
+        "resumo": "Na Etiópia, lascas de pedra que ainda se encaixam ajudaram a reconstruir o que aconteceu ao redor de uma carcaça. A causa da morte segue em aberto.",
+        "rotulo": "Cultura · Arqueologia",
+        "meta": "Reportagem · 3 min",
+        "leitura_minutos": 3,
+        "termos_busca": "O que quatro cortes revelam sobre um elefante de 2,6 milhões de anos? Na Etiópia, lascas de pedra que ainda se encaixam ajudaram a reconstruir o que aconteceu ao redor de uma carcaça. A causa da morte segue em aberto. Cultura · Arqueologia Ali Toyta 2 Afar Ledi Geraru alimentação humana pré-história ferramentas de pedra lascada evolução humana caça cooperação Olduvaiense 2,6 milhões elefante etiopia ferramentas 2 6 milhoes anos"
+      },
+      "imagem": {
+        "url": "/revista/assets/img/elefante-amboseli.webp",
+        "alt": "Elefante africano em uma área aberta do Parque Nacional de Amboseli, no Quênia.",
+        "credito_card": "Babamarie · Wikimedia Commons · CC BY-SA 4.0 · Elefante atual, Quênia.",
+        "imagens": [
+          {
+            "url": "/revista/assets/img/elefante-amboseli.webp",
+            "alt": "Elefante africano em uma área aberta do Parque Nacional de Amboseli, no Quênia.",
+            "largura": 1440,
+            "altura": 810
+          }
+        ],
+        "imagens_fundo": [],
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/elefante-amboseli.webp\" alt=\"Elefante africano em uma área aberta do Parque Nacional de Amboseli, no Quênia.\" width=\"1440\" height=\"810\" loading=\"lazy\"></div><figcaption class=\"image-credit\">Babamarie · Wikimedia Commons · CC BY-SA 4.0 · Elefante atual, Quênia.</figcaption></figure>"
+      },
+      "tema_principal": "historia-arqueologia-patrimonio",
+      "temas": [
+        "historia-arqueologia-patrimonio"
+      ]
+    },
+    {
+      "slug": "crocodiliformes-idaho-florencechampsa-cretaceo",
+      "url": "https://www.intellih.com.br/revista/artigos/crocodiliformes-idaho-florencechampsa-cretaceo",
+      "arquivo_artigo": "public/revista/artigos/crocodiliformes-idaho-florencechampsa-cretaceo.html",
+      "estado": "publicado",
+      "publicado_em": "2026-12-11",
+      "ordem_acervo": 3,
+      "editoria_principal": "natureza",
+      "editorias": [
+        "natureza"
+      ],
+      "especial_parece_inventado": false,
+      "card": {
+        "titulo": "Fósseis de Idaho revelam dois parentes muito diferentes dos crocodilos",
+        "resumo": "Dois crânios de Idaho revelam a diversidade dos crocodiliformes há 100 milhões de anos. Um deles é o primeiro registro de sua família na América do Norte.",
+        "rotulo": "Natureza · Paleontologia",
+        "meta": "Reportagem · 3 min",
+        "leitura_minutos": 3,
+        "termos_busca": "Fósseis de Idaho revelam dois parentes muito diferentes dos crocodilos Dois crânios de Idaho revelam a diversidade dos crocodiliformes há 100 milhões de anos. Um deles é o primeiro registro de sua família na América do Norte. Natureza · Paleontologia fósseis Idaho Florencechampsa bobsimoni Formação Wayan crocodilos pré-históricos Cretáceo Gobiosuchidae Paluxysuchidae Laramídia crocodiliformes idaho florencechampsa cretaceo"
+      },
+      "imagem": {
+        "url": "/revista/assets/img/crocodilo-nilo-dentes.webp",
+        "alt": "Dentes e focinho de um crocodilo-do-nilo atual em detalhe.",
+        "credito_card": "Reinhold Moeller (Ermell) · Wikimedia Commons · CC BY 3.0 · Crocodilo-do-nilo atual.",
+        "imagens": [
+          {
+            "url": "/revista/assets/img/crocodilo-nilo-dentes.webp",
+            "alt": "Dentes e focinho de um crocodilo-do-nilo atual em detalhe.",
+            "largura": 1280,
+            "altura": 961
+          }
+        ],
+        "imagens_fundo": [],
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/crocodilo-nilo-dentes.webp\" alt=\"Dentes e focinho de um crocodilo-do-nilo atual em detalhe.\" width=\"1280\" height=\"961\" loading=\"lazy\"></div><figcaption class=\"image-credit\">Reinhold Moeller (Ermell) · Wikimedia Commons · CC BY 3.0 · Crocodilo-do-nilo atual.</figcaption></figure>"
+      },
+      "tema_principal": "biodiversidade",
+      "temas": [
+        "biodiversidade",
+        "geologia"
+      ]
+    },
+    {
+      "slug": "redes-inteligentes-drones-projeto-scale",
+      "url": "https://www.intellih.com.br/revista/artigos/redes-inteligentes-drones-projeto-scale",
+      "arquivo_artigo": "public/revista/artigos/redes-inteligentes-drones-projeto-scale.html",
+      "estado": "publicado",
+      "publicado_em": "2026-12-11",
+      "ordem_acervo": 4,
+      "editoria_principal": "tecnologia",
+      "editorias": [
+        "tecnologia"
+      ],
+      "especial_parece_inventado": false,
+      "card": {
+        "titulo": "Como um drone pode avisar outro sobre o que ainda está fora de vista?",
+        "resumo": "O projeto SCALE vai estudar como drones, veículos e câmeras podem compartilhar imagens úteis sem sobrecarregar a rede. A pesquisa recebeu US$ 1,5 milhão.",
+        "rotulo": "Tecnologia · Redes sem fio",
+        "meta": "Reportagem · 3 min",
+        "leitura_minutos": 3,
+        "termos_busca": "Como um drone pode avisar outro sobre o que ainda está fora de vista? O projeto SCALE vai estudar como drones, veículos e câmeras podem compartilhar imagens úteis sem sobrecarregar a rede. A pesquisa recebeu US$ 1,5 milhão. Tecnologia · Redes sem fio redes inteligentes de drones percepção cooperativa inteligência artificial 5G processamento de borda SCALE VINES Universidade da Califórnia Riverside Waseda Buffalo entregas redes inteligentes drones projeto scale"
+      },
+      "imagem": {
+        "url": "/revista/assets/img/drone-phantom.webp",
+        "alt": "Quadricóptero com câmera em voo sobre um caminho ao pôr do sol.",
+        "credito_card": "Xray40000 · Wikimedia Commons · CC BY 2.0 · Drone em Sauerland, Alemanha.",
+        "imagens": [
+          {
+            "url": "/revista/assets/img/drone-phantom.webp",
+            "alt": "Quadricóptero com câmera em voo sobre um caminho ao pôr do sol.",
+            "largura": 1440,
+            "altura": 1080
+          }
+        ],
+        "imagens_fundo": [],
+        "html_figura": "<figure class=\"editorial-figure\"><div class=\"image-box\"><img src=\"/revista/assets/img/drone-phantom.webp\" alt=\"Quadricóptero com câmera em voo sobre um caminho ao pôr do sol.\" width=\"1440\" height=\"1080\" loading=\"lazy\"></div><figcaption class=\"image-credit\">Xray40000 · Wikimedia Commons · CC BY 2.0 · Drone em Sauerland, Alemanha.</figcaption></figure>"
+      },
+      "tema_principal": "computacao-conectividade",
+      "temas": [
+        "computacao-conectividade",
+        "robotica",
+        "ia-aplicacoes"
+      ]
+    },
+    {
       "slug": "superbolhas-via-lactea-onda-radcliffe",
       "url": "https://www.intellih.com.br/revista/artigos/superbolhas-via-lactea-onda-radcliffe",
       "arquivo_artigo": "public/revista/artigos/superbolhas-via-lactea-onda-radcliffe.html",
       "estado": "publicado",
       "publicado_em": "2026-12-10",
-      "ordem_acervo": 1,
+      "ordem_acervo": 5,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -82,7 +245,7 @@
       "arquivo_artigo": "public/revista/artigos/tess-tno-2-ia-candidato-planeta-anao.html",
       "estado": "publicado",
       "publicado_em": "2026-12-10",
-      "ordem_acervo": 2,
+      "ordem_acervo": 6,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -122,7 +285,7 @@
       "arquivo_artigo": "public/revista/artigos/peixe-diabo-negro-primeiro-registro-alimentacao.html",
       "estado": "publicado",
       "publicado_em": "2026-12-10",
-      "ordem_acervo": 3,
+      "ordem_acervo": 7,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -162,7 +325,7 @@
       "arquivo_artigo": "public/revista/artigos/dna-antigo-caes-linhagens-medievais.html",
       "estado": "publicado",
       "publicado_em": "2026-12-10",
-      "ordem_acervo": 4,
+      "ordem_acervo": 8,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -202,7 +365,7 @@
       "arquivo_artigo": "public/revista/artigos/mit-google-computador-quantico-campus.html",
       "estado": "publicado",
       "publicado_em": "2026-12-10",
-      "ordem_acervo": 5,
+      "ordem_acervo": 9,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia"
@@ -242,7 +405,7 @@
       "arquivo_artigo": "public/revista/artigos/sol-quente-espaco-frio.html",
       "estado": "publicado",
       "publicado_em": "2026-12-09",
-      "ordem_acervo": 6,
+      "ordem_acervo": 10,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -283,7 +446,7 @@
       "arquivo_artigo": "public/revista/artigos/bateria-de-areia-finlandia-calor.html",
       "estado": "publicado",
       "publicado_em": "2026-12-09",
-      "ordem_acervo": 7,
+      "ordem_acervo": 11,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia"
@@ -324,7 +487,7 @@
       "arquivo_artigo": "public/revista/artigos/fungos-degradam-plastico-poliuretano.html",
       "estado": "publicado",
       "publicado_em": "2026-12-09",
-      "ordem_acervo": 8,
+      "ordem_acervo": 12,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -365,7 +528,7 @@
       "arquivo_artigo": "public/revista/artigos/mecanismo-anticitera-previsao-eclipses.html",
       "estado": "publicado",
       "publicado_em": "2026-12-09",
-      "ordem_acervo": 9,
+      "ordem_acervo": 13,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -406,7 +569,7 @@
       "arquivo_artigo": "public/revista/artigos/lost-in-the-middle-ia-textos-longos.html",
       "estado": "publicado",
       "publicado_em": "2026-12-09",
-      "ordem_acervo": 10,
+      "ordem_acervo": 14,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -447,7 +610,7 @@
       "arquivo_artigo": "public/revista/artigos/telescopio-roman-primeiras-sete-imagens-nasa.html",
       "estado": "publicado",
       "publicado_em": "2026-12-08",
-      "ordem_acervo": 11,
+      "ordem_acervo": 15,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -488,7 +651,7 @@
       "arquivo_artigo": "public/revista/artigos/novo-escorpiao-atacama-brachistosternus-ascotan.html",
       "estado": "publicado",
       "publicado_em": "2026-12-08",
-      "ordem_acervo": 12,
+      "ordem_acervo": 16,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -530,7 +693,7 @@
       "arquivo_artigo": "public/revista/artigos/bolhas-sem-sabao-72-horas-vibracao.html",
       "estado": "publicado",
       "publicado_em": "2026-12-08",
-      "ordem_acervo": 13,
+      "ordem_acervo": 17,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -572,7 +735,7 @@
       "arquivo_artigo": "public/revista/artigos/ic-atlas-agentes-ia-projeto-chips-benchmark.html",
       "estado": "publicado",
       "publicado_em": "2026-12-08",
-      "ordem_acervo": 14,
+      "ordem_acervo": 18,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -614,7 +777,7 @@
       "arquivo_artigo": "public/revista/artigos/coliseu-inscricao-fantasma-domiciano-laser.html",
       "estado": "publicado",
       "publicado_em": "2026-12-07",
-      "ordem_acervo": 15,
+      "ordem_acervo": 19,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura",
@@ -656,7 +819,7 @@
       "arquivo_artigo": "public/revista/artigos/celulas-tronco-sanguineas-500-vezes-camundongos-glud1.html",
       "estado": "publicado",
       "publicado_em": "2026-12-07",
-      "ordem_acervo": 16,
+      "ordem_acervo": 20,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -697,7 +860,7 @@
       "arquivo_artigo": "public/revista/artigos/diamantes-deformacao-centros-siv-sensores-quanticos.html",
       "estado": "publicado",
       "publicado_em": "2026-12-07",
-      "ordem_acervo": 17,
+      "ordem_acervo": 21,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -739,7 +902,7 @@
       "arquivo_artigo": "public/revista/artigos/ia-relatorios-policiais-produtividade-estudo-randomizado.html",
       "estado": "publicado",
       "publicado_em": "2026-12-07",
-      "ordem_acervo": 18,
+      "ordem_acervo": 22,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -781,7 +944,7 @@
       "arquivo_artigo": "public/revista/artigos/antedon-bifida-lirios-do-mar-crinoides-lista-vermelha.html",
       "estado": "publicado",
       "publicado_em": "2026-12-07",
-      "ordem_acervo": 19,
+      "ordem_acervo": 23,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -824,7 +987,7 @@
       "arquivo_artigo": "public/revista/artigos/asteroide-bennu-compostos-fosforo-origem-vida.html",
       "estado": "publicado",
       "publicado_em": "2026-12-04",
-      "ordem_acervo": 20,
+      "ordem_acervo": 24,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -866,7 +1029,7 @@
       "arquivo_artigo": "public/revista/artigos/x-59-nasa-aviao-supersonico-sem-estrondo.html",
       "estado": "publicado",
       "publicado_em": "2026-12-04",
-      "ordem_acervo": 21,
+      "ordem_acervo": 25,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -909,7 +1072,7 @@
       "arquivo_artigo": "public/revista/artigos/fungos-bacterias-cooperacao-plantas-nitrogenio.html",
       "estado": "publicado",
       "publicado_em": "2026-12-04",
-      "ordem_acervo": 22,
+      "ordem_acervo": 26,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -951,7 +1114,7 @@
       "arquivo_artigo": "public/revista/artigos/grande-muralha-china-satelites-radar-insar-conservacao.html",
       "estado": "publicado",
       "publicado_em": "2026-12-04",
-      "ordem_acervo": 23,
+      "ordem_acervo": 27,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -992,7 +1155,7 @@
       "arquivo_artigo": "public/revista/artigos/bridgerna-nasa-modelo-fundamental-ia-expressao-genica.html",
       "estado": "publicado",
       "publicado_em": "2026-12-04",
-      "ordem_acervo": 24,
+      "ordem_acervo": 28,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -1034,7 +1197,7 @@
       "arquivo_artigo": "public/revista/artigos/como-internet-atravessa-oceanos-cabos-submarinos.html",
       "estado": "publicado",
       "publicado_em": "2026-12-03",
-      "ordem_acervo": 25,
+      "ordem_acervo": 29,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -1076,7 +1239,7 @@
       "arquivo_artigo": "public/revista/artigos/praias-brilham-azul-bioluminescencia-marinha.html",
       "estado": "publicado",
       "publicado_em": "2026-12-03",
-      "ordem_acervo": 26,
+      "ordem_acervo": 30,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -1118,7 +1281,7 @@
       "arquivo_artigo": "public/revista/artigos/concreto-romano-construcoes-resistem-dois-mil-anos.html",
       "estado": "publicado",
       "publicado_em": "2026-12-03",
-      "ordem_acervo": 27,
+      "ordem_acervo": 31,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura",
@@ -1161,7 +1324,7 @@
       "arquivo_artigo": "public/revista/artigos/lentes-gravitacionais-como-funcionam-telescopios-naturais.html",
       "estado": "publicado",
       "publicado_em": "2026-12-03",
-      "ordem_acervo": 28,
+      "ordem_acervo": 32,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1203,7 +1366,7 @@
       "arquivo_artigo": "public/revista/artigos/por-que-ia-inventa-informacoes-alucinacoes.html",
       "estado": "publicado",
       "publicado_em": "2026-12-03",
-      "ordem_acervo": 29,
+      "ordem_acervo": 33,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "inteligencia-artificial"
@@ -1244,7 +1407,7 @@
       "arquivo_artigo": "public/revista/artigos/lago-kivu-gas-metano-eletricidade.html",
       "estado": "publicado",
       "publicado_em": "2026-12-02",
-      "ordem_acervo": 30,
+      "ordem_acervo": 34,
       "editoria_principal": "natureza",
       "editorias": [
         "ciencia",
@@ -1288,7 +1451,7 @@
       "arquivo_artigo": "public/revista/artigos/lua-dezembro-2026-superlua-calendario-astronomico.html",
       "estado": "publicado",
       "publicado_em": "2026-12-02",
-      "ordem_acervo": 31,
+      "ordem_acervo": 35,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1329,7 +1492,7 @@
       "arquivo_artigo": "public/revista/artigos/olho-cosmico-lencois-maranhenses-via-lactea-nasa.html",
       "estado": "publicado",
       "publicado_em": "2026-11-27",
-      "ordem_acervo": 32,
+      "ordem_acervo": 36,
       "editoria_principal": "natureza",
       "editorias": [
         "ciencia",
@@ -1373,7 +1536,7 @@
       "arquivo_artigo": "public/revista/artigos/saturno-decagono-nuvem-dez-lados-hubble.html",
       "estado": "publicado",
       "publicado_em": "2026-11-26",
-      "ordem_acervo": 33,
+      "ordem_acervo": 37,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1415,7 +1578,7 @@
       "arquivo_artigo": "public/revista/artigos/48-agentes-ia-ruinas-maias-lidar-descoberta-repetida.html",
       "estado": "publicado",
       "publicado_em": "2026-11-24",
-      "ordem_acervo": 34,
+      "ordem_acervo": 38,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "ciencia",
@@ -1459,7 +1622,7 @@
       "arquivo_artigo": "public/revista/artigos/deserto-atacama-flores-2026-nasa-landsat.html",
       "estado": "publicado",
       "publicado_em": "2026-11-21",
-      "ordem_acervo": 35,
+      "ordem_acervo": 39,
       "editoria_principal": "natureza",
       "editorias": [
         "ciencia",
@@ -1534,7 +1697,7 @@
       "arquivo_artigo": "public/revista/artigos/estrela-engoliu-outra-fusao-bao-andromeda.html",
       "estado": "publicado",
       "publicado_em": "2026-11-18",
-      "ordem_acervo": 36,
+      "ordem_acervo": 40,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1571,7 +1734,7 @@
       "arquivo_artigo": "public/revista/artigos/estrela-morta-sinais-radio-oito-minutos-curtin.html",
       "estado": "publicado",
       "publicado_em": "2026-11-17",
-      "ordem_acervo": 37,
+      "ordem_acervo": 41,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1613,7 +1776,7 @@
       "arquivo_artigo": "public/revista/artigos/euclid-15-mil-lentes-gravitacionais-ia-ciencia-cidada.html",
       "estado": "publicado",
       "publicado_em": "2026-11-16",
-      "ordem_acervo": 38,
+      "ordem_acervo": 42,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1656,7 +1819,7 @@
       "arquivo_artigo": "public/revista/artigos/microplasticos-sangue-antas-tamanduas-brasil-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-11-13",
-      "ordem_acervo": 39,
+      "ordem_acervo": 43,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -1697,7 +1860,7 @@
       "arquivo_artigo": "public/revista/artigos/euclid-900-milhoes-galaxias-mapa-universo.html",
       "estado": "publicado",
       "publicado_em": "2026-11-12",
-      "ordem_acervo": 40,
+      "ordem_acervo": 44,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -1737,7 +1900,7 @@
       "arquivo_artigo": "public/revista/artigos/voyager-1-um-dia-luz-terra-24-horas.html",
       "estado": "publicado",
       "publicado_em": "2026-11-11",
-      "ordem_acervo": 41,
+      "ordem_acervo": 45,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1779,7 +1942,7 @@
       "arquivo_artigo": "public/revista/artigos/2026-ed138-possivel-planeta-anao-fotos-1937.html",
       "estado": "publicado",
       "publicado_em": "2026-11-10",
-      "ordem_acervo": 42,
+      "ordem_acervo": 46,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -1820,7 +1983,7 @@
       "arquivo_artigo": "public/revista/artigos/worldparticle-ia-simula-areia-fluidos-proteinas.html",
       "estado": "publicado",
       "publicado_em": "2026-11-09",
-      "ordem_acervo": 43,
+      "ordem_acervo": 47,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "tecnologia",
@@ -1882,7 +2045,7 @@
       "arquivo_artigo": "public/revista/artigos/ia-memoria-ram-computadores-data-centers-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-11-05",
-      "ordem_acervo": 44,
+      "ordem_acervo": 48,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -1942,7 +2105,7 @@
       "arquivo_artigo": "public/revista/artigos/japao-estoque-agua-comida-prevencao-desastres-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-11-03",
-      "ordem_acervo": 45,
+      "ordem_acervo": 49,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -1994,7 +2157,7 @@
       "arquivo_artigo": "public/revista/artigos/robo-cobra-biosenter-intestino-dois-metros-11-minutos.html",
       "estado": "publicado",
       "publicado_em": "2026-11-02",
-      "ordem_acervo": 46,
+      "ordem_acervo": 50,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -2047,7 +2210,7 @@
       "arquivo_artigo": "public/revista/artigos/robo-escorpiao-sensor-vibracao-batss-hexapode.html",
       "estado": "publicado",
       "publicado_em": "2026-11-02",
-      "ordem_acervo": 47,
+      "ordem_acervo": 51,
       "editoria_principal": null,
       "editorias": [
         "ciencia",
@@ -2109,7 +2272,7 @@
       "arquivo_artigo": "public/revista/artigos/iceberg-a81-antartida-georgia-sul-2300-km.html",
       "estado": "publicado",
       "publicado_em": "2026-10-29",
-      "ordem_acervo": 48,
+      "ordem_acervo": 52,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -2152,7 +2315,7 @@
       "arquivo_artigo": "public/revista/artigos/chiricahua-erupcao-27-milhoes-anos-floresta-pedras.html",
       "estado": "publicado",
       "publicado_em": "2026-10-29",
-      "ordem_acervo": 49,
+      "ordem_acervo": 53,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -2194,7 +2357,7 @@
       "arquivo_artigo": "public/revista/artigos/alexa-echo-studio-camera-visao-computacional-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-10-28",
-      "ordem_acervo": 50,
+      "ordem_acervo": 54,
       "editoria_principal": null,
       "editorias": [
         "tecnologia",
@@ -2255,7 +2418,7 @@
       "arquivo_artigo": "public/revista/artigos/celular-direto-satelite-vivo-starlink-como-funciona.html",
       "estado": "publicado",
       "publicado_em": "2026-10-28",
-      "ordem_acervo": 51,
+      "ordem_acervo": 55,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia"
@@ -2306,7 +2469,7 @@
       "arquivo_artigo": "public/revista/artigos/bolha-ia-china-star50-queda-40-por-cento.html",
       "estado": "publicado",
       "publicado_em": "2026-10-27",
-      "ordem_acervo": 52,
+      "ordem_acervo": 56,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -2347,7 +2510,7 @@
       "arquivo_artigo": "public/revista/artigos/robo-ultrassom-588-gramas-ia-figado.html",
       "estado": "publicado",
       "publicado_em": "2026-10-27",
-      "ordem_acervo": 53,
+      "ordem_acervo": 57,
       "editoria_principal": "inteligencia-artificial",
       "editorias": [
         "tecnologia",
@@ -2391,7 +2554,7 @@
       "arquivo_artigo": "public/revista/artigos/robo-braco-algas-vivas-movido-luz.html",
       "estado": "publicado",
       "publicado_em": "2026-10-26",
-      "ordem_acervo": 54,
+      "ordem_acervo": 58,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -2434,7 +2597,7 @@
       "arquivo_artigo": "public/revista/artigos/victoria-colombiana-vitoria-regia-descoberta-instagram.html",
       "estado": "publicado",
       "publicado_em": "2026-10-26",
-      "ordem_acervo": 55,
+      "ordem_acervo": 59,
       "editoria_principal": "natureza",
       "editorias": [
         "ciencia",
@@ -2476,7 +2639,7 @@
       "arquivo_artigo": "public/revista/artigos/ia-gemeos-digitais-gravidez-parto-prematuro-stanford.html",
       "estado": "publicado",
       "publicado_em": "2026-10-26",
-      "ordem_acervo": 56,
+      "ordem_acervo": 60,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -2518,7 +2681,7 @@
       "arquivo_artigo": "public/revista/artigos/ia-desmatamento-verde-mapa-florestas-forty.html",
       "estado": "publicado",
       "publicado_em": "2026-10-24",
-      "ordem_acervo": 57,
+      "ordem_acervo": 61,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -2560,7 +2723,7 @@
       "arquivo_artigo": "public/revista/artigos/spider-crater-aranha-gigante-australia-nasa.html",
       "estado": "publicado",
       "publicado_em": "2026-10-24",
-      "ordem_acervo": 58,
+      "ordem_acervo": 62,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -2600,7 +2763,7 @@
       "arquivo_artigo": "public/revista/artigos/agentes-ia-milhoes-celulas-cerebrais-32-minutos.html",
       "estado": "publicado",
       "publicado_em": "2026-10-23",
-      "ordem_acervo": 59,
+      "ordem_acervo": 63,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -2642,7 +2805,7 @@
       "arquivo_artigo": "public/revista/artigos/tsunami-lago-iseo-50-metros-1117.html",
       "estado": "publicado",
       "publicado_em": "2026-10-23",
-      "ordem_acervo": 60,
+      "ordem_acervo": 64,
       "editoria_principal": "natureza",
       "editorias": [
         "ciencia",
@@ -2684,7 +2847,7 @@
       "arquivo_artigo": "public/revista/artigos/estrela-verde-ana-branca-wd-j1330-6435.html",
       "estado": "publicado",
       "publicado_em": "2026-10-22",
-      "ordem_acervo": 61,
+      "ordem_acervo": 65,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -2725,7 +2888,7 @@
       "arquivo_artigo": "public/revista/artigos/mexilhao-dourado-rio-sao-francisco-mil-quilometros.html",
       "estado": "publicado",
       "publicado_em": "2026-10-22",
-      "ordem_acervo": 62,
+      "ordem_acervo": 66,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -2767,7 +2930,7 @@
       "arquivo_artigo": "public/revista/artigos/falhas-criticas-php-ia-descoberta-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-10-21",
-      "ordem_acervo": 63,
+      "ordem_acervo": 67,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -2810,7 +2973,7 @@
       "arquivo_artigo": "public/revista/artigos/orionideas-rastro-cometa-halley-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-10-21",
-      "ordem_acervo": 64,
+      "ordem_acervo": 68,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -2851,7 +3014,7 @@
       "arquivo_artigo": "public/revista/artigos/supertufao-champi-ventos-300-kmh.html",
       "estado": "publicado",
       "publicado_em": "2026-10-21",
-      "ordem_acervo": 65,
+      "ordem_acervo": 69,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -2891,7 +3054,7 @@
       "arquivo_artigo": "public/revista/artigos/euclid-cometa-345-mil-anos.html",
       "estado": "publicado",
       "publicado_em": "2026-10-20",
-      "ordem_acervo": 66,
+      "ordem_acervo": 70,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -2931,7 +3094,7 @@
       "arquivo_artigo": "public/revista/artigos/clave-de-sol-cosmica-buraco-negro-galaxias.html",
       "estado": "publicado",
       "publicado_em": "2026-10-19",
-      "ordem_acervo": 67,
+      "ordem_acervo": 71,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -2971,7 +3134,7 @@
       "arquivo_artigo": "public/revista/artigos/92-repteis-mala-trafico-animais-alemanha.html",
       "estado": "publicado",
       "publicado_em": "2026-10-16",
-      "ordem_acervo": 68,
+      "ordem_acervo": 72,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza",
@@ -3013,7 +3176,7 @@
       "arquivo_artigo": "public/revista/artigos/tesla-roadster-voa-anda-cabeca-para-baixo.html",
       "estado": "publicado",
       "publicado_em": "2026-10-16",
-      "ordem_acervo": 69,
+      "ordem_acervo": 73,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -3055,7 +3218,7 @@
       "arquivo_artigo": "public/revista/artigos/ciclone-extratropical-tempestades-longe-do-centro.html",
       "estado": "publicado",
       "publicado_em": "2026-10-15",
-      "ordem_acervo": 70,
+      "ordem_acervo": 74,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -3095,7 +3258,7 @@
       "arquivo_artigo": "public/revista/artigos/naufragio-kekova-4700-anos-turquia.html",
       "estado": "publicado",
       "publicado_em": "2026-10-15",
-      "ordem_acervo": 71,
+      "ordem_acervo": 75,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3136,7 +3299,7 @@
       "arquivo_artigo": "public/revista/artigos/habitos-culturais-brasil-2026-shows-museus.html",
       "estado": "publicado",
       "publicado_em": "2026-10-15",
-      "ordem_acervo": 72,
+      "ordem_acervo": 76,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -3177,7 +3340,7 @@
       "arquivo_artigo": "public/revista/artigos/nuvem-gigante-marte-arsia-mons-1800-km.html",
       "estado": "publicado",
       "publicado_em": "2026-10-13",
-      "ordem_acervo": 73,
+      "ordem_acervo": 77,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3220,7 +3383,7 @@
       "arquivo_artigo": "public/revista/artigos/anne-carson-nobel-literatura-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-10-08",
-      "ordem_acervo": 74,
+      "ordem_acervo": 78,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -3260,7 +3423,7 @@
       "arquivo_artigo": "public/revista/artigos/curiosity-amanhecer-marte-yardangs.html",
       "estado": "publicado",
       "publicado_em": "2026-10-08",
-      "ordem_acervo": 75,
+      "ordem_acervo": 79,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3302,7 +3465,7 @@
       "arquivo_artigo": "public/revista/artigos/nobel-quimica-2026-moleculas-espelhadas-quiralidade.html",
       "estado": "publicado",
       "publicado_em": "2026-10-07",
-      "ordem_acervo": 76,
+      "ordem_acervo": 80,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3343,7 +3506,7 @@
       "arquivo_artigo": "public/revista/artigos/quando-ia-deixa-de-responder-e-comeca-a-agir.html",
       "estado": "publicado",
       "publicado_em": "2026-10-06",
-      "ordem_acervo": 77,
+      "ordem_acervo": 81,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -3385,7 +3548,7 @@
       "arquivo_artigo": "public/revista/artigos/nobel-fisica-2026-francis-halzen-icecube-neutrinos.html",
       "estado": "publicado",
       "publicado_em": "2026-10-06",
-      "ordem_acervo": 78,
+      "ordem_acervo": 82,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -3426,7 +3589,7 @@
       "arquivo_artigo": "public/revista/artigos/optogenetica-neuronios-luz-nobel-medicina-2026.html",
       "estado": "publicado",
       "publicado_em": "2026-10-05",
-      "ordem_acervo": 79,
+      "ordem_acervo": 83,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3478,7 +3641,7 @@
       "arquivo_artigo": "public/revista/artigos/gta-vi-furacoes-clima-mundo-simulado.html",
       "estado": "publicado",
       "publicado_em": "2026-09-30",
-      "ordem_acervo": 80,
+      "ordem_acervo": 84,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -3520,7 +3683,7 @@
       "arquivo_artigo": "public/revista/artigos/retatrutida-tres-hormonios-glp1-gip-glucagon.html",
       "estado": "publicado",
       "publicado_em": "2026-09-30",
-      "ordem_acervo": 81,
+      "ordem_acervo": 85,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3561,7 +3724,7 @@
       "arquivo_artigo": "public/revista/artigos/como-furacao-vira-categoria-5-em-24-horas.html",
       "estado": "publicado",
       "publicado_em": "2026-09-29",
-      "ordem_acervo": 82,
+      "ordem_acervo": 86,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -3601,7 +3764,7 @@
       "arquivo_artigo": "public/revista/artigos/arca-de-noe-turquia-durupinar.html",
       "estado": "publicado",
       "publicado_em": "2026-09-28",
-      "ordem_acervo": 83,
+      "ordem_acervo": 87,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3643,7 +3806,7 @@
       "arquivo_artigo": "public/revista/artigos/estamos-vendo-planeta-nascer-wispit-2b.html",
       "estado": "publicado",
       "publicado_em": "2026-09-25",
-      "ordem_acervo": 84,
+      "ordem_acervo": 88,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -3683,7 +3846,7 @@
       "arquivo_artigo": "public/revista/artigos/a-ia-funcionou-mas-como-voce-sabe.html",
       "estado": "publicado",
       "publicado_em": "2026-09-23",
-      "ordem_acervo": 85,
+      "ordem_acervo": 89,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
@@ -3743,7 +3906,7 @@
       "arquivo_artigo": "public/revista/artigos/adenomera-varcena-canto-amazonia.html",
       "estado": "publicado",
       "publicado_em": "2026-09-22",
-      "ordem_acervo": 86,
+      "ordem_acervo": 90,
       "editoria_principal": "natureza",
       "editorias": [
         "natureza"
@@ -3783,7 +3946,7 @@
       "arquivo_artigo": "public/revista/artigos/primavera-dos-museus-bastidores-acervos.html",
       "estado": "publicado",
       "publicado_em": "2026-09-22",
-      "ordem_acervo": 87,
+      "ordem_acervo": 91,
       "editoria_principal": "cultura",
       "editorias": [
         "cultura"
@@ -3824,7 +3987,7 @@
       "arquivo_artigo": "public/revista/artigos/como-exame-sangue-procura-mais-de-50-canceres.html",
       "estado": "publicado",
       "publicado_em": "2026-09-21",
-      "ordem_acervo": 88,
+      "ordem_acervo": 92,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia"
@@ -3864,7 +4027,7 @@
       "arquivo_artigo": "public/revista/artigos/webb-anas-marrons-duas-massas-jupiter.html",
       "estado": "publicado",
       "publicado_em": "2026-09-18",
-      "ordem_acervo": 89,
+      "ordem_acervo": 93,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3905,7 +4068,7 @@
       "arquivo_artigo": "public/revista/artigos/lua-formacao-em-horas.html",
       "estado": "publicado",
       "publicado_em": "2026-09-18",
-      "ordem_acervo": 90,
+      "ordem_acervo": 94,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3947,7 +4110,7 @@
       "arquivo_artigo": "public/revista/artigos/por-que-luz-nao-escapa-buraco-negro.html",
       "estado": "publicado",
       "publicado_em": "2026-09-18",
-      "ordem_acervo": 91,
+      "ordem_acervo": 95,
       "editoria_principal": "ciencia",
       "editorias": [
         "ciencia",
@@ -3989,7 +4152,7 @@
       "arquivo_artigo": "public/revista/artigos/nem-toda-ia-e-generativa.html",
       "estado": "publicado",
       "publicado_em": "2026-09-18",
-      "ordem_acervo": 92,
+      "ordem_acervo": 96,
       "editoria_principal": "tecnologia",
       "editorias": [
         "tecnologia",
