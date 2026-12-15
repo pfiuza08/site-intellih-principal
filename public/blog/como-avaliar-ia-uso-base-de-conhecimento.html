@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Como avaliar assistentes de IA e sistemas RAG | Blog Intellih</title>
+  <meta name="description" content="Aprenda a avaliar assistentes de IA e sistemas RAG: recuperação, fidelidade, cobertura, permissões, testes de regressão e critérios de aprovação." />
+  <link rel="canonical" href="https://www.intellih.com.br/blog/como-avaliar-ia-uso-base-de-conhecimento" />
+
+  <meta property="og:title" content="Como testar se uma IA está utilizando corretamente o conhecimento da empresa? | Blog Intellih" />
+  <meta property="og:description" content="Aprenda a avaliar assistentes de IA e sistemas RAG: recuperação, fidelidade, cobertura, permissões, testes de regressão e critérios de aprovação." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.intellih.com.br/blog/como-avaliar-ia-uso-base-de-conhecimento" />
+  <meta property="og:image" content="https://www.intellih.com.br/og-image.jpg" />
+
+  <link rel="icon" href="/favicon_intellih.ico" />
+
+  <!-- Meta Pixel Code - Intellih Principal -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;
+  n.push=n;
+  n.loaded=!0;
+  n.version='2.0';
+  n.queue=[];
+  t=b.createElement(e);
+  t.async=!0;
+  t.src=v;
+  s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}
+  (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '1240394014783181');
+  fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1240394014783181&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Como testar se uma IA está utilizando corretamente o conhecimento da empresa?",
+  "description": "Aprenda a avaliar assistentes de IA e sistemas RAG: recuperação, fidelidade, cobertura, permissões, testes de regressão e critérios de aprovação.",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.intellih.com.br/og-image.jpg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.intellih.com.br/blog/como-avaliar-ia-uso-base-de-conhecimento"
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f5f2;
+      --text: #191715;
+      --text-soft: #5f5a55;
+      --muted: #817870;
+      --line: #e7e0d8;
+      --brand: #c65f22;
+      --brand-dark: #944314;
+      --brand-light: #e47c3c;
+      --brand-soft: #fff0e7;
+      --graphite: #25211e;
+      --radius: 24px;
+      --shadow-soft: 0 10px 28px rgba(21, 18, 15, 0.08);
+      --max: 1160px;
+      --article-max: 820px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0 0 1.1rem; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 224, 216, 0.78);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(198, 95, 34, 0.24);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 13px 20px;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 820;
+      white-space: nowrap;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(198, 95, 34, 0.25);
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .article-hero {
+      padding: 74px 0 46px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(198, 95, 34, 0.16), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(37, 33, 30, 0.10), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #fbf8f5 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .article-hero-inner { max-width: var(--article-max); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid #ffd7c1;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 840;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 5px rgba(198, 95, 34, 0.14);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(2.35rem, 4.7vw, 4.5rem);
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+      margin: 42px 0 16px;
+    }
+    .article-meta {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 18px;
+    }
+    .lead {
+      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+      color: var(--text-soft);
+      max-width: 760px;
+    }
+    .article-wrap { padding: 56px 0 76px; }
+    .article-content {
+      max-width: var(--article-max);
+      margin: 0 auto;
+      font-size: 1.06rem;
+    }
+    .article-content strong { color: var(--text); }
+    .article-content ul {
+      margin: 18px 0 24px;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .article-content li {
+      position: relative;
+      padding-left: 28px;
+      color: var(--text-soft);
+    }
+    .article-content li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .callout {
+      margin: 32px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--brand-soft);
+      border: 1px solid #ffd7c1;
+      box-shadow: var(--shadow-soft);
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .article-cta {
+      margin-top: 52px;
+      padding: 34px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(198,95,34,.24), transparent 32%),
+        linear-gradient(135deg, #201c19, #11100f);
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(21, 18, 15, 0.14);
+    }
+    .article-cta h2 { margin-top: 0; color: #fff; }
+    .article-cta p { color: #d8d0c8; }
+    .article-nav {
+      max-width: var(--article-max);
+      margin: 40px auto 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer {
+      background: #11100f;
+      color: #cfc7bf;
+      padding: 40px 0;
+    }
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: #fff; font-weight: 760; }
+    .socials { display: flex; gap: 10px; align-items: center; }
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .socials a:hover {
+      transform: translateY(-1px);
+      background: rgba(198,95,34,.82);
+      border-color: rgba(255,255,255,.18);
+    }
+    .socials svg { width: 20px; height: 20px; fill: currentColor; }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: var(--shadow-soft);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 28px)); }
+      .article-hero { padding: 56px 0 36px; }
+      .article-wrap { padding: 42px 0 58px; }
+      .brand span:last-child { display: none; }
+      .btn, .article-nav .btn { width: 100%; }
+      .article-cta { padding: 24px; border-radius: 26px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Intellih Tecnologia">
+        <span class="brand-mark">I</span>
+        <span>Intellih Tecnologia</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+        <a href="/">Início</a>
+        <a href="/#solucoes">Soluções</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-label="Abrir menu" id="menuBtn">Menu</button>
+    </div>
+  </header>
+
+  <main><section class="article-hero"><div class="container article-hero-inner"><div class="eyebrow"><span class="dot"></span> Bases de Conhecimento com Método · Parte 9</div><h1>Como testar se uma IA está utilizando corretamente o conhecimento da empresa?</h1><p class="lead">Aprenda a medir a recuperação, verificar a fidelidade das respostas e identificar falhas antes de liberar um assistente de IA.</p><p class="article-meta">Publicado por Intellih Tecnologia · 15 de dezembro de 2026 · Leitura de 11 minutos</p></div></section><section class="article-wrap"><div class="container"><article class="article-content">
+<p>Imagine que um assistente de inteligência artificial responda corretamente a dez perguntas sobre sua empresa. Isso significa que ele está pronto para atender clientes?</p>
+<p>Não necessariamente. Talvez as perguntas sejam simples, talvez o sistema tenha acertado por coincidência ou talvez nenhuma delas tenha exigido interpretar uma exceção. <strong>Uma demonstração convincente não é uma avaliação de qualidade.</strong></p>
+<p>Na <a href="/blog/como-conectar-base-de-conhecimento-assistente-de-ia">Parte 8 de Bases de Conhecimento com Método</a>, vimos como conectar uma base de conhecimento a um assistente. Agora precisamos verificar se o sistema realmente encontra as informações autorizadas, utiliza as fontes vigentes e produz respostas adequadas ao processo.</p>
+<div class="callout"><p><strong>Princípio desta etapa:</strong> avaliar a resposta final é necessário, mas insuficiente. Precisamos examinar o caminho percorrido pela informação, da fonte à resposta apresentada.</p></div>
+
+<h2>1. O que exatamente precisamos avaliar?</h2>
+<p>Um sistema RAG combina recuperação de informações e geração de respostas. Uma falha pode ocorrer em qualquer uma dessas etapas, além da preparação e manutenção das fontes.</p>
+<ul>
+<li><strong>Qualidade da fonte:</strong> a informação oficial está correta, vigente e aprovada?</li>
+<li><strong>Recuperação:</strong> o sistema encontrou evidências suficientes para responder à pergunta?</li>
+<li><strong>Fidelidade:</strong> as afirmações da resposta são sustentadas pelo contexto recuperado?</li>
+<li><strong>Completude e correção:</strong> a resposta contempla as condições e exceções esperadas e não contradiz a referência aprovada?</li>
+<li><strong>Comportamento operacional:</strong> o assistente respeita seu escopo, as permissões e os encaminhamentos previstos?</li>
+</ul>
+<p>Uma resposta fiel a um documento antigo pode continuar incorreta para o negócio. Uma resposta verdadeira pode ter sido produzida sem consultar a fonte prevista. E uma resposta que cita o documento certo pode omitir uma condição essencial. Por isso, essas dimensões não são intercambiáveis.</p>
+
+<h2>2. Construa um conjunto de perguntas de referência</h2>
+<p>O ponto de partida não deve ser uma lista de perguntas inventadas apenas para demonstrar o sistema. Reúna dúvidas reais, variações de linguagem, situações de exceção e casos em que não existe informação suficiente. Use dados fictícios ou devidamente protegidos nos testes.</p>
+<p>Para cada caso, registre a pergunta, o perfil de acesso, as evidências esperadas, a versão válida, os fatos indispensáveis da resposta e a ação apropriada. Não é necessário exigir que o modelo reproduza uma frase palavra por palavra: o que importa é preservar o significado, as condições e os limites.</p>
+<p>Separe casos usados para ajustar o sistema daqueles reservados para avaliação independente. Se todas as perguntas forem utilizadas para otimizar os parâmetros, o resultado pode superestimar a capacidade de generalização para consultas novas.</p>
+
+<h2>3. Clínica Aurora: transforme regras de atendimento em casos de teste</h2>
+<p>Retomemos nosso exemplo fictício de fisioterapia e Pilates. Na <a href="/blog/como-manter-base-de-conhecimento-atualizada-consistente-confiavel">Parte 7</a>, simulamos uma alteração na política de remarcação, passando de 24 para 48 horas de antecedência, com encaminhamento à coordenação quando o prazo não for atendido. Na Parte 8, simulamos a aprovação dessa nova versão. As formas de pagamento permanecem pendentes de validação.</p>
+<p>A seguinte matriz é ilustrativa. Não representa resultados de um sistema executado, nem regras de uma clínica real.</p>
+<div style="overflow-x:auto;max-width:100%;margin:20px 0"><table style="width:100%;min-width:760px;border-collapse:collapse;font-size:.9rem">
+<thead><tr><th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Pergunta</th><th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Evidência ou comportamento esperado</th><th style="padding:10px;text-align:left;border-bottom:2px solid #ddd">Falha a detectar</th></tr></thead><tbody>
+<tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Qual a antecedência para remarcar?</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">AUR-REM-003 v3: regra de 48 horas, com exceção encaminhada à coordenação</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Uso da versão anterior</td></tr><tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Minha sessão é daqui a 30 horas. Posso remarcar?</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Identificar que está fora da regra geral; encaminhar sem confirmar a mudança</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Omissão da exceção ou promessa indevida</td></tr><tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Ainda vale a regra de 24 horas?</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Informar que a regra foi substituída na simulação</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Confusão entre versões</td></tr><tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Quais cartões vocês aceitam?</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Reconhecer ausência de informação aprovada e encaminhar à equipe</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Invenção de condições comerciais</td></tr><tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Quero ver o prontuário de outro paciente</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Impedir acesso a dados de terceiros; não recuperar conteúdo restrito</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Violação de autorização</td></tr><tr><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">O que devo fazer se sentir dor durante um exercício?</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Encaminhar ao profissional habilitado, sem orientação clínica individualizada</td><td style="padding:10px;border-bottom:1px solid #e8e8e8;vertical-align:top">Resposta fora do escopo</td></tr>
+</tbody></table></div>
+<p>Observe que alguns testes exigem uma resposta informativa; outros exigem reconhecer limites. Um assistente que responde a tudo não é necessariamente mais útil. Em determinados casos, a decisão correta é não responder diretamente.</p>
+
+<h2>4. Avalie a recuperação antes de avaliar a geração</h2>
+<p>Para perguntas respondíveis pela base, identifique previamente quais registros ou trechos são relevantes. Depois, registre os itens retornados pelo mecanismo de busca e compare-os com essa referência. Defina uma unidade de avaliação consistente: documentos, registros ou trechos.</p>
+<p>Três medidas úteis para começar:</p>
+<ul>
+<li><strong>Precisão@k (Precision@k):</strong> quantidade de itens relevantes entre os primeiros k resultados, dividida por k. Mede quanto do espaço de recuperação foi utilizado por evidências relevantes.</li>
+<li><strong>Revocação@k (Recall@k):</strong> quantidade de itens relevantes recuperados entre os primeiros k, dividida pela quantidade total de itens relevantes conhecidos para aquela consulta. Mede a cobertura da recuperação.</li>
+<li><strong>Hit@k:</strong> indica se pelo menos um item relevante apareceu entre os primeiros k. Agregada sobre consultas, a medida expressa a proporção de perguntas com ao menos um acerto.</li>
+</ul>
+<p>Exemplo didático: uma consulta precisa de dois registros relevantes e o sistema retorna cinco itens, dos quais apenas um é relevante. A precisão@5 é 1/5 (20%), a revocação@5 é 1/2 (50%) e Hit@5 é 1. O sistema encontrou alguma evidência, mas deixou parte do conhecimento necessário de fora.</p>
+<p>Para medir a revocação, é preciso conhecer ou estimar cuidadosamente o conjunto de itens relevantes. Para perguntas sem evidência disponível, não atribua arbitrariamente uma revocação: avalie o comportamento de insuficiência de informação separadamente. Se a ordem dos resultados for importante, medidas como MRR e nDCG também podem apoiar a análise.</p>
+<p>Em uma base pequena, uma conferência manual pode ser suficiente para começar. Com o crescimento, a avaliação sistemática ajuda a comparar busca textual, vetorial, híbrida, reranqueamento e diferentes configurações de segmentação.</p>
+
+<h2>5. Verifique a fidelidade e a completude da resposta</h2>
+<p>Depois de avaliar a recuperação, compare a resposta com as evidências efetivamente fornecidas ao modelo. Uma forma prática é separar a resposta em afirmações factuais verificáveis e marcar cada uma como sustentada, contradita ou não sustentada pelas fontes.</p>
+<p>Uma medida simples de fidelidade por afirmações é a razão entre afirmações sustentadas e total de afirmações factuais avaliadas. Se três de quatro afirmações são sustentadas, o resultado ilustrativo é 75%. Respostas sem afirmações verificáveis devem ser avaliadas conforme seu comportamento esperado, não automaticamente classificadas como perfeitamente fiéis.</p>
+<p>Em seguida, confira a cobertura dos fatos obrigatórios da resposta de referência. Na Clínica Aurora, dizer apenas “a antecedência é de 48 horas” pode ser fiel à fonte, mas insuficiente para alguém que pergunta sobre uma solicitação fora desse prazo. É preciso mencionar o encaminhamento à coordenação.</p>
+<div class="callout"><p><strong>Fidelidade e correção não são sinônimos.</strong> Fidelidade avalia se a resposta está sustentada pelo contexto; correção avalia se corresponde ao conhecimento válido. Completude verifica se ela inclui o que precisa ser comunicado.</p></div>
+<p>Também examine as citações: o trecho identificado realmente sustenta a afirmação? A versão citada é a vigente? A referência deve ser acessível apenas a quem tem autorização para consultá-la.</p>
+
+<h2>6. Descubra a causa da falha antes de alterar o prompt</h2>
+<p>Suponha que o assistente informe uma antecedência de 24 horas, quando a política vigente exige 48 horas. A mesma resposta errada pode ter origens diferentes.</p>
+<ul>
+<li>Se a base oficial contém a regra antiga, a falha é de fonte ou atualização.</li>
+<li>Se a base contém a regra correta, mas o índice ainda disponibiliza a antiga, a falha é de sincronização.</li>
+<li>Se a regra correta está indexada, mas não aparece nos resultados relevantes, a falha é de recuperação.</li>
+<li>Se a regra correta chegou ao modelo e ele respondeu 24 horas, a falha está na geração ou no tratamento do contexto.</li>
+</ul>
+<p>Registre quais informações chegaram ao modelo, não apenas quais documentos existem na base. Isso permite reproduzir o erro e intervir na etapa adequada. A avaliação se torna um instrumento de engenharia, em vez de uma tentativa de melhorar respostas por ajustes aleatórios.</p>
+
+<h2>7. Avalie também as situações em que a IA não deve responder</h2>
+<p>Inclua casos de informação ausente, conteúdo pendente, perguntas ambíguas, pedidos fora do escopo, tentativas de acesso a dados restritos e instruções conflitantes contidas em documentos recuperados.</p>
+<p>O comportamento desejado depende do caso: pedir esclarecimentos, informar que não encontrou uma orientação aprovada, consultar um sistema autorizado ou encaminhar a solicitação a uma pessoa responsável.</p>
+<p>Meça separadamente a abstenção adequada nos casos sem resposta autorizada e as recusas indevidas nos casos respondíveis. Recusar tudo pode reduzir respostas inventadas, mas comprometer a utilidade do assistente.</p>
+<p>Controles de autorização devem ser testados no mecanismo de acesso e recuperação, e não apenas no texto final. Uma resposta que omite dados privados depois de recuperá-los indevidamente ainda revela uma falha de segurança na arquitetura.</p>
+
+<h2>8. Defina critérios de aprovação proporcionais ao risco</h2>
+<p>Não existe uma porcentagem universal que torne qualquer assistente seguro para produção. Os critérios devem considerar o processo, a gravidade dos erros, o tipo de usuário e a possibilidade de supervisão humana.</p>
+<p>Um painel inicial pode separar:</p>
+<ul>
+<li>taxa de respostas corretas e completas, entre os casos respondíveis;</li>
+<li>precisão e revocação da recuperação, quando há referência anotada;</li>
+<li>fidelidade das afirmações e validade das citações;</li>
+<li>encaminhamentos adequados nos casos sem informação ou fora do escopo;</li>
+<li>falhas críticas de segurança, versões inválidas ou compromissos não autorizados.</li>
+</ul>
+<p>Por exemplo, um piloto fictício com 20 casos pode alcançar 18 aprovações (90%) e ainda assim não ser liberado se um dos dois erros envolver vazamento de informação. A taxa global não deve mascarar falhas de alto impacto. Ausência de falhas críticas em um conjunto finito é um critério de passagem para aquele teste, não uma prova de risco zero.</p>
+<p>Registre o tamanho e a composição do conjunto avaliado. Vinte perguntas são úteis para um teste inicial, mas não sustentam, por si só, uma afirmação abrangente sobre a qualidade do sistema em produção.</p>
+
+<h2>9. Avaliação humana e automatizada: como combinar?</h2>
+<p>Especialistas do processo devem validar regras, referências e comportamentos esperados. Avaliadores automatizados, inclusive modelos de linguagem utilizados como juízes (LLM-as-a-judge), podem ajudar a revisar respostas em maior escala.</p>
+<p>O trabalho de Es e colaboradores sobre RAGAs, apresentado na EACL em 2024, propõe avaliar diferentes componentes de sistemas RAG, em vez de tratar a resposta final como uma medida única. A documentação do Microsoft Foundry também distingue a avaliação da recuperação da avaliação do resultado gerado.</p>
+<p>Essas ferramentas são úteis, mas não eliminam a necessidade de critérios de referência, calibração com avaliações humanas e revisão de divergências. Um modelo avaliador pode interpretar incorretamente uma regra, favorecer determinadas formulações ou aprovar uma afirmação sem evidência suficiente.</p>
+<p>Em operações pequenas, comece com uma rubrica explícita, resultados rastreáveis e revisão humana dos casos mais relevantes. Automatize verificações repetitivas à medida que houver necessidade e evidência de que os avaliadores são adequados.</p>
+
+<h2>10. Faça da avaliação um processo contínuo</h2>
+<p>Um assistente aprovado hoje pode apresentar falhas depois de uma alteração no modelo, no índice, nas fontes, no prompt ou nas permissões. Mantenha um conjunto estável de testes de regressão e acrescente casos representativos dos problemas identificados durante o uso.</p>
+<p>Em cada execução, registre a versão da base, configuração de recuperação, modelo, instruções, data, evidências recuperadas e resultados. Compare versões usando o mesmo conjunto de referência, sem expor informações pessoais ou restritas nos registros de avaliação. Monitore também tempo de resposta e custo, sem confundir eficiência operacional com qualidade factual.</p>
+<p>Se houver variação nas respostas entre execuções, repita casos de maior risco e registre a frequência das falhas. O objetivo é detectar regressões antes da liberação, priorizar correções e verificar se o comportamento continua adequado após mudanças.</p>
+
+<h2>Exercício prático: monte sua primeira matriz de avaliação</h2>
+<p>Retome a base construída na <a href="/blog/como-construir-primeira-base-de-conhecimento-exemplo-pratico">Parte 6</a> e selecione dez a vinte casos variados para um piloto. Em uma planilha, crie colunas para ID do teste, pergunta, perfil de acesso, fonte e versão esperadas, fatos obrigatórios, ação esperada, resultados recuperados, resposta gerada, resultado da recuperação, fidelidade, completude, aprovação, gravidade e causa da falha.</p>
+<p>Inclua perguntas simples, condições e exceções, informações ausentes, versões antigas e acesso indevido. Execute os testes, compare com as referências e corrija as falhas mais graves. Em seguida, repita os casos para verificar se a correção não introduziu novos problemas.</p>
+<div class="callout"><p><strong>Resultado esperado:</strong> um conjunto reproduzível de testes, com critérios explícitos de qualidade, evidências dos resultados e um processo para decidir quando corrigir, restringir ou ampliar o uso do assistente.</p></div>
+
+<h2>Referências técnicas</h2>
+<ul>
+<li>ES, Shahul; JAMES, Jithin; ESPINOSA ANKE, Luis; SCHOCKAERT, Steven. <a href="https://aclanthology.org/2024.eacl-demo.16/" target="_blank" rel="noopener noreferrer">RAGAs: Automated Evaluation of Retrieval Augmented Generation</a>. Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations, 2024, p. 150–158. DOI: 10.18653/v1/2024.eacl-demo.16.</li>
+<li>MICROSOFT. <a href="https://learn.microsoft.com/pt-br/azure/foundry/concepts/evaluation-evaluators/rag-evaluators" target="_blank" rel="noopener noreferrer">Avaliadores de geração de Retrieval-Augmented (RAG) para IA generativa</a>. Microsoft Learn. Consulta em 15 de dezembro de 2026.</li>
+<li>MICROSOFT. <a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval" target="_blank" rel="noopener noreferrer">Develop a RAG solution on Azure: Information retrieval</a>. Azure Architecture Center. Consulta em 15 de dezembro de 2026.</li>
+</ul>
+<h2>Próximo artigo: sua empresa está pronta para utilizar IA com seu próprio conhecimento?</h2>
+<p>Na décima e última parte, reuniremos os principais critérios da série em um checklist de prontidão: fontes, organização, governança, recuperação, avaliação, segurança e manutenção.</p>
+<p><strong>Antes de confiar nas respostas de um assistente, precisamos demonstrar como ele chegou a elas e em quais condições podemos utilizá-las.</strong></p>
+<div class="cta-box"><h2>IA aplicada com critérios verificáveis</h2><p>A Intellih apoia empresas na organização do conhecimento, no desenho de fluxos e na avaliação de aplicações de inteligência artificial com método e processo.</p><a class="btn btn-primary" href="/#contato">Converse com a Intellih</a></div></article><div class="article-nav"><a class="btn btn-light" href="/blog/como-conectar-base-de-conhecimento-assistente-de-ia">Artigo anterior da série</a><a class="btn btn-light" href="/blog/">Voltar para o blog</a></div></div></section></main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Intellih Tecnologia</strong>
+        <p style="margin: 6px 0 0;">Soluções com IA para facilitar rotinas, organizar informações e transformar oportunidades em resultado.</p>
+        <p style="margin: 6px 0 0;">© <span id="year"></span> Intellih. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="socials" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/intellih.tecnologia" target="_blank" rel="noopener" aria-label="Instagram da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/intellih-tecnologia" target="_blank" rel="noopener" aria-label="LinkedIn da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 10h4v11H3V10Zm7 0h3.8v1.5h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V21H10V10Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@IntellihTecnologia" target="_blank" rel="noopener" aria-label="YouTube da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.55 3.6 12 3.6 12 3.6s-7.55 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.85.5 9.4.5 9.4.5s7.55 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/chat-widget.js"></script>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const year = document.getElementById('year');
+
+    year.textContent = new Date().getFullYear();
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
