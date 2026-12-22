@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checklist de prontidão para IA nas empresas | Blog Intellih</title>
+  <meta name="description" content="Use o checklist interativo da Intellih para avaliar sua base de conhecimento, identificar pendências e decidir quando iniciar um piloto de IA na empresa." />
+  <link rel="canonical" href="https://www.intellih.com.br/blog/checklist-empresa-pronta-ia-base-de-conhecimento" />
+
+  <meta property="og:title" content="Sua empresa está pronta para utilizar IA com seu próprio conhecimento? | Blog Intellih" />
+  <meta property="og:description" content="Use o checklist interativo da Intellih para avaliar sua base de conhecimento, identificar pendências e decidir quando iniciar um piloto de IA na empresa." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.intellih.com.br/blog/checklist-empresa-pronta-ia-base-de-conhecimento" />
+  <meta property="og:image" content="https://www.intellih.com.br/og-image.jpg" />
+
+  <link rel="icon" href="/favicon_intellih.ico" />
+
+  <!-- Meta Pixel Code - Intellih Principal -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;
+  n.push=n;
+  n.loaded=!0;
+  n.version='2.0';
+  n.queue=[];
+  t=b.createElement(e);
+  t.async=!0;
+  t.src=v;
+  s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}
+  (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '1240394014783181');
+  fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1240394014783181&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sua empresa está pronta para utilizar IA com seu próprio conhecimento?",
+  "description": "Use o checklist interativo da Intellih para avaliar sua base de conhecimento, identificar pendências e decidir quando iniciar um piloto de IA na empresa.",
+  "inLanguage": "pt-BR",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Intellih Tecnologia",
+    "url": "https://www.intellih.com.br/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.intellih.com.br/og-image.jpg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.intellih.com.br/blog/checklist-empresa-pronta-ia-base-de-conhecimento"
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f5f2;
+      --text: #191715;
+      --text-soft: #5f5a55;
+      --muted: #817870;
+      --line: #e7e0d8;
+      --brand: #c65f22;
+      --brand-dark: #944314;
+      --brand-light: #e47c3c;
+      --brand-soft: #fff0e7;
+      --graphite: #25211e;
+      --radius: 24px;
+      --shadow-soft: 0 10px 28px rgba(21, 18, 15, 0.08);
+      --max: 1160px;
+      --article-max: 820px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0 0 1.1rem; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 224, 216, 0.78);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-light));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(198, 95, 34, 0.24);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 13px 20px;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.96rem;
+      font-weight: 820;
+      white-space: nowrap;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(198, 95, 34, 0.25);
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .article-hero {
+      padding: 74px 0 46px;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(198, 95, 34, 0.16), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(37, 33, 30, 0.10), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #fbf8f5 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .article-hero-inner { max-width: var(--article-max); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid #ffd7c1;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 840;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 5px rgba(198, 95, 34, 0.14);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      color: var(--text);
+    }
+    h1 {
+      font-size: clamp(2.35rem, 4.7vw, 4.5rem);
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+      margin: 42px 0 16px;
+    }
+    .article-meta {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 18px;
+    }
+    .lead {
+      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+      color: var(--text-soft);
+      max-width: 760px;
+    }
+    .article-wrap { padding: 56px 0 76px; }
+    .article-content {
+      max-width: var(--article-max);
+      margin: 0 auto;
+      font-size: 1.06rem;
+    }
+    .article-content strong { color: var(--text); }
+    .article-content ul {
+      margin: 18px 0 24px;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .article-content li {
+      position: relative;
+      padding-left: 28px;
+      color: var(--text-soft);
+    }
+    .article-content li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .callout {
+      margin: 32px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--brand-soft);
+      border: 1px solid #ffd7c1;
+      box-shadow: var(--shadow-soft);
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .article-cta {
+      margin-top: 52px;
+      padding: 34px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(198,95,34,.24), transparent 32%),
+        linear-gradient(135deg, #201c19, #11100f);
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(21, 18, 15, 0.14);
+    }
+    .article-cta h2 { margin-top: 0; color: #fff; }
+    .article-cta p { color: #d8d0c8; }
+    .article-nav {
+      max-width: var(--article-max);
+      margin: 40px auto 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer {
+      background: #11100f;
+      color: #cfc7bf;
+      padding: 40px 0;
+    }
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: #fff; font-weight: 760; }
+    .socials { display: flex; gap: 10px; align-items: center; }
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: #fff;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .socials a:hover {
+      transform: translateY(-1px);
+      background: rgba(198,95,34,.82);
+      border-color: rgba(255,255,255,.18);
+    }
+    .socials svg { width: 20px; height: 20px; fill: currentColor; }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: var(--shadow-soft);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 28px)); }
+      .article-hero { padding: 56px 0 36px; }
+      .article-wrap { padding: 42px 0 58px; }
+      .brand span:last-child { display: none; }
+      .btn, .article-nav .btn { width: 100%; }
+      .article-cta { padding: 24px; border-radius: 26px; }
+    }
+
+    .article-content a:not(.btn) { color: var(--brand-dark); text-decoration: underline; text-underline-offset: .17em; }
+    .article-content, h1 { overflow-wrap: anywhere; }
+    .article-meta { color: var(--text-soft); }
+    .article-wrap [id] { scroll-margin-top: 100px; }
+    .btn-primary { background: var(--brand-dark); }
+    .btn { white-space: normal; text-align: center; }
+    .review-item { border-top: 1px solid var(--line); padding: 24px 0; break-inside: avoid; }
+    .review-item h3 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.025em; margin: 4px 0 10px; }
+    .review-item span { color: var(--brand-dark); font-size: .86rem; font-weight: 800; }
+    .review-item label { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-weight: 650; font-size: 1rem; }
+    .review-item select { color: var(--text); border: 1px solid #948376; padding: 10px; border-radius: 10px; background: white; font: inherit; max-width: 100%; }
+    .review-item select:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 3px; }
+    #resultado { margin: 8px 0 16px; break-inside: avoid; }
+    #resultado h3 { line-height: 1.3; font-size: 1.3rem; margin-bottom: 10px; }
+    #resultado ul { margin-bottom: 0; }
+    .review-tools { display: flex; flex-wrap: wrap; gap: 12px; }
+    .review-tools[hidden] { display: none; }
+    @media (max-width: 450px) { h1 { font-size: 2.04rem; } .review-item select { width: 100%; } }
+    @media print {
+      body > :not(main), .article-cta, .article-nav, .review-tools, .jump, .screen-only, iframe { display: none !important; }
+      .article-hero, .article-wrap, .review-item { padding: 12px 0; }
+      .article-content, .review-item label, .lead { font-size: 11pt; line-height: 1.35; }
+      h1 { font-size: 22pt; } h2 { font-size: 16pt; break-after: avoid; }
+      .review-item h3 { font-size: 13pt; }
+      .review-item select { appearance: none; padding: 0; border: none; }
+      .callout { box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Intellih Tecnologia">
+        <span class="brand-mark">I</span>
+        <span>Intellih Tecnologia</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+        <a href="/">Início</a>
+        <a href="/#solucoes">Soluções</a>
+        <a href="/#como-funciona">Como funciona</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-label="Abrir menu" id="menuBtn">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="container article-hero-inner">
+        <div class="eyebrow"><span class="dot"></span> Bases de Conhecimento com Método · Parte 10 de 10</div>
+        <h1>Sua empresa está pronta para utilizar IA com seu próprio conhecimento?</h1>
+        <p class="lead">Um checklist interativo para decidir quais perguntas um assistente pode responder, o que precisa de revisão e quando vale a pena iniciar um piloto.</p>
+        <p class="article-meta">Publicado por Intellih Tecnologia · <time datetime="2026-12-22">22 de dezembro de 2026</time> · Leitura de 9 minutos</p>
+      </div>
+    </section>
+    <section class="article-wrap">
+      <div class="container">
+        <article class="article-content">
+          <p>“Minha aula é daqui a 30 horas. Posso passar para sexta?”</p>
+          <p>O assistente consulta a política de remarcação, encontra o prazo de 48 horas e responde que a troca é impossível. Acertou o prazo. Errou a decisão.</p>
+          <p>Na Clínica Aurora, o exemplo fictício que acompanhamos nesta série, a coordenação pode avaliar pedidos fora do prazo. Ao negar a troca, o assistente tomou uma decisão que cabia a outra pessoa. E, mesmo que o pedido estivesse dentro do prazo, ainda seria preciso conferir se há vaga na sexta-feira.</p>
+          <p>Esse caso ajuda a responder à pergunta que encerra a série <strong>Bases de Conhecimento com Método</strong>. Uma empresa pode estar pronta para usar IA na consulta a uma política e ainda precisar de pessoas para analisar exceções e confirmar horários.</p>
+          <p class="jump"><a href="#checklist">Ir direto ao checklist de prontidão ↓</a></p>
+
+          <h2>Escolha uma tarefa que caiba em uma frase</h2>
+          <p>“Usar IA no atendimento” pode significar tirar dúvidas, negociar descontos, consultar pedidos ou alterar cadastros. Se a equipe avaliar tudo de uma vez, dificilmente chegará a uma conclusão útil. Comece com uma tarefa, um público e um limite de atuação.</p>
+          <div class="callout">
+            <p><strong>Primeiro piloto da Clínica Aurora</strong></p>
+            <p>O assistente prepara para a recepção uma sugestão de resposta sobre remarcações, com a fonte consultada. A recepcionista confere o texto e decide se deve enviá-lo ou consultar a coordenação. O assistente não altera a agenda.</p>
+          </div>
+          <p>A recepção precisa consultar dois tipos de informação. A política aprovada informa <strong>em que condições</strong> a troca pode ocorrer. A agenda informa <strong>quais horários estão disponíveis</strong> no momento da consulta. Colocar uma cópia da agenda na base de conhecimento pode fazer o assistente oferecer uma vaga que alguém acabou de ocupar.</p>
+          <p>Essa distinção muda o projeto. Para o primeiro piloto, basta dar acesso à política. A recepção continua consultando a agenda no sistema que já utiliza.</p>
+
+          <section id="checklist" aria-labelledby="titulo-checklist">
+            <h2 id="titulo-checklist">Checklist de prontidão para usar IA com a base de conhecimento da empresa</h2>
+            <p>Escolha um processo da sua empresa. Marque <strong>Com evidência</strong> quando conseguir mostrar um documento, um registro ou um teste que sustente a resposta. Se já encontrou uma falha, marque <strong>Há uma lacuna</strong>. Deixe <strong>A verificar</strong> quando ainda tiver dúvidas.</p>
+            <p class="screen-only">Ao final, você verá as ações pendentes. As escolhas ficam nesta página. Para guardar o resultado, use a opção de impressão e escolha salvar em PDF antes de sair.</p>
+            <div class="review-item">
+              <span>01 · Fontes</span>
+              <h3 id="pergunta-fontes">A equipe sabe qual regra vale hoje?</h3>
+              <p>Peça a duas pessoas que localizem a política em vigor. Compare o documento, a versão e a data de vigência. Se uma delas ainda usar um e-mail antigo, descubra onde ele circula e retire essa cópia do conjunto usado nas respostas.</p>
+              <label>Situação
+                <select id="fontes" data-topic="Fontes" data-action="Confirme a versão vigente com quem aprova a regra e retire as cópias antigas da consulta." aria-labelledby="pergunta-fontes">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>02 · Organização</span>
+              <h3 id="pergunta-organizacao">A regra continua inteira depois que a busca recorta o documento?</h3>
+              <p>Examine o trecho que chega ao assistente. Ele deve identificar o serviço, o público, o prazo e a exceção. Uma linha de tabela com “48 horas” perde o sentido se o cabeçalho que identifica o serviço ficar em outro trecho.</p>
+              <label>Situação
+                <select id="organizacao" data-topic="Organização" data-action="Reúna a regra, seu contexto e a exceção no material recuperado pela busca." aria-labelledby="pergunta-organizacao">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>03 · Governança</span>
+              <h3 id="pergunta-governanca">Está claro quem decide quando as fontes divergem?</h3>
+              <p>Apresente duas orientações conflitantes a quem atende. Verifique se a equipe sabe a quem recorrer, quem pode aprovar a correção e qual orientação dar enquanto a dúvida permanece aberta.</p>
+              <label>Situação
+                <select id="governanca" data-topic="Governança" data-action="Defina quem resolve divergências e como encaminhar a dúvida até a decisão." aria-labelledby="pergunta-governanca">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>04 · Segurança</span>
+              <h3 id="pergunta-acesso">A busca respeita as permissões de cada pessoa?</h3>
+              <p>Use perfis de teste e registros fictícios. Confira quais trechos chegam ao modelo para cada perfil. Se um registro restrito aparecer na busca de um usuário sem permissão, interrompa o teste, mesmo que a resposta final omita o dado.</p>
+              <label>Situação
+                <select id="acesso" data-topic="Segurança" data-action="Suspenda o uso com dados reais até confirmar que a busca exclui conteúdo sem autorização." aria-labelledby="pergunta-acesso">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>05 · Recuperação</span>
+              <h3 id="pergunta-busca">A busca encontra a fonte certa com as palavras do cliente?</h3>
+              <p>Compare “Qual é o prazo de remarcação?” com “Dá para passar minha aula para outro dia?”. Registre quais documentos apareceram em cada busca. Num sistema com geração aumentada por recuperação (RAG), essa etapa determina quais evidências o modelo recebe para elaborar a resposta.</p>
+              <label>Situação
+                <select id="busca" data-topic="Recuperação" data-action="Compare os resultados das duas buscas e corrija a seleção dos trechos antes de ajustar a resposta." aria-labelledby="pergunta-busca">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>06 · Avaliação</span>
+              <h3 id="pergunta-avaliacao">A equipe sabe distinguir uma boa resposta de uma promessa indevida?</h3>
+              <p>Antes de rodar os testes, escreva a conduta esperada em situações comuns, exceções e perguntas sem fonte aprovada. Inclua pelo menos um caso em que o erro exigiria interromper o piloto. Compare cada resposta com a conduta prevista.</p>
+              <label>Situação
+                <select id="avaliacao" data-topic="Avaliação" data-action="Defina as respostas esperadas e repita os testes de exceção e de ausência de informação." aria-labelledby="pergunta-avaliacao">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div class="review-item">
+              <span>07 · Manutenção</span>
+              <h3 id="pergunta-manutencao">Quando a política muda, a resposta muda também?</h3>
+              <p>Simule uma alteração em ambiente de teste. Atualize a fonte e o índice de busca. Confira se uma conversa nova ainda recebe a regra antiga. Peça ao responsável que demonstre como suspender o assistente e retomar o atendimento manual se a atualização falhar.</p>
+              <label>Situação
+                <select id="manutencao" data-topic="Manutenção" data-action="Simule uma alteração completa e ensaie a volta ao atendimento manual." aria-labelledby="pergunta-manutencao">
+                  <option value="pending">A verificar</option>
+                  <option value="gap">Há uma lacuna</option>
+                  <option value="ok">Com evidência</option>
+                </select>
+              </label>
+            </div>
+            <div id="resultado" class="callout" hidden>
+              <div role="status" aria-live="polite" aria-atomic="true"><h3 id="resumo"></h3><p id="orientacao"></p></div>
+              <ul id="pendencias"></ul>
+            </div>
+            <div class="review-tools" hidden>
+              <button type="button" id="imprimir" class="btn btn-primary">Imprimir ou salvar em PDF</button>
+              <button type="button" id="limpar" class="btn btn-light">Limpar respostas</button>
+            </div>
+            <noscript><p>Para conferir as pendências sem JavaScript, anote cada item que ficou sem evidência e use os critérios de decisão a seguir.</p></noscript>
+          </section>
+
+          <h2>Como decidir o próximo passo</h2>
+          <p>Seis critérios atendidos em sete podem levar a decisões diferentes. Imagine que a única lacuna esteja na busca. A equipe precisa reformular a pergunta para encontrar a política. É possível investigar o problema em um ambiente de teste com exemplos fictícios. Agora imagine que a busca mostre dados restritos a quem não tem autorização. A prioridade passa a ser interromper esse acesso.</p>
+          <p>O total ajuda a acompanhar o trabalho. <strong>A consequência de cada falha determina o que pode avançar.</strong> Use estas três situações como guia para a reunião com a equipe.</p>
+          <ul>
+            <li><strong>Organizar a base.</strong> Se duas pessoas usam regras diferentes, resolva a divergência com quem tem autoridade para aprová-las. Teste a versão corrigida com a própria equipe antes de conectá-la ao assistente.</li>
+            <li><strong>Testar em ambiente controlado.</strong> Se a política está clara, mas faltam evidências sobre permissões, recuperação ou encaminhamento, trabalhe com dados fictícios. Registre o que o sistema consultou e onde falhou.</li>
+            <li><strong>Propor um piloto supervisionado.</strong> Se os testes sustentam o uso definido, escolha quem revisará cada resposta, por quanto tempo e em que circunstâncias o piloto será interrompido. Qualquer ampliação de público ou autonomia exige nova análise.</li>
+          </ul>
+          <p>O checklist é uma ferramenta de planejamento da Intellih. Mesmo com os sete itens demonstrados, a equipe ainda precisa avaliar os riscos específicos do seu processo.</p>
+
+          <h2>O que a recepção responderia ao pedido de sexta-feira?</h2>
+          <p>Voltemos ao registro <strong>AUR-REM-003, versão 3</strong>. Na simulação da <a href="/blog/como-avaliar-ia-uso-base-de-conhecimento">Parte 9</a>, a clínica substituiu o prazo de 24 horas pelo de 48 horas. A nova versão prevê o encaminhamento de exceções. Com a política em mãos, a recepcionista poderia enviar uma mensagem como esta.</p>
+          <div class="callout"><p>“Como faltam 30 horas para sua aula, o pedido está fora do prazo normal de 48 horas. Posso encaminhá-lo à coordenação para análise. Se a troca for aprovada, ainda precisamos verificar os horários disponíveis na sexta-feira. Quer que eu encaminhe o pedido?”</p></div>
+          <p>Para a equipe, o rascunho deve vir acompanhado do trecho da política que sustenta o encaminhamento. Para o cliente, o próximo passo precisa ficar claro. A resposta deixa a decisão com a coordenação e não dá a entender que a vaga já está reservada.</p>
+          <p>Agora troque apenas uma informação na pergunta. Se faltarem <strong>exatamente 48 horas</strong>, o pedido atende ao prazo mínimo da simulação. A recepção pode consultar a agenda sem solicitar uma exceção. Se a resposta for idêntica nos dois cenários, investigue se a busca trouxe a condição “pelo menos” e se o assistente a interpretou corretamente.</p>
+          <p>Há ainda um limite independente do prazo. Na base da clínica, as formas de pagamento seguem sem validação. Se o cliente perguntar também se pode pagar com cartão, a recepção deve confirmar essa informação com a equipe responsável. A pendência sobre cartões não impede o teste de remarcações, desde que o assistente saiba separar os dois assuntos.</p>
+
+          <h2>O piloto economizou trabalho?</h2>
+          <p>Meça quanto tempo a equipe gasta hoje para localizar a política, interpretar o caso e enviar a resposta. Durante o piloto, inclua no tempo a leitura da fonte, a revisão do rascunho, as correções e os encaminhamentos. Compare pedidos semelhantes e separe casos comuns de exceções.</p>
+          <p>Considere um exemplo hipotético. Em 20 pedidos semelhantes, a recepção leva 60 minutos sem o assistente e 45 minutos com ele, incluindo a revisão. A economia bruta é de 15 minutos. Se, no mesmo período, a equipe gastar mais 20 minutos corrigindo a base exclusivamente para o piloto, o trabalho total sobe para 65 minutos.</p>
+          <p>Vale descobrir se esses 20 minutos foram um ajuste inicial ou uma tarefa recorrente. Registre também quantas orientações precisaram de correção e se alguma promessa indevida chegou ao cliente. Uma redução no tempo médio pode esconder um aumento de retrabalho nas exceções.</p>
+          <p>Ao concluir o piloto, documente a decisão em poucas linhas. Um exemplo de registro seria este.</p>
+          <div class="callout"><p><strong>Decisão simulada da Clínica Aurora</strong></p>
+          <p>Manter os rascunhos de remarcação sob revisão da recepção. A coordenação avaliará as exceções e revisará os erros ao fim de cada semana. Suspender o uso se o assistente recuperar uma política vencida ou confirmar uma vaga sem consulta à agenda. Repetir os testes após a correção.</p></div>
+
+          <h2>Onde retomar a série</h2>
+          <p>Use a primeira pendência do checklist para escolher a leitura que pode ajudar sua equipe.</p>
+          <ul>
+            <li><strong>Se as informações estão dispersas</strong>, reveja <a href="/blog/o-que-e-base-de-conhecimento-para-empresas">o que é uma base de conhecimento</a>, <a href="/blog/documentos-nao-sao-base-de-conhecimento-como-organizar">como organizar documentos</a> e <a href="/blog/como-selecionar-informacoes-base-de-conhecimento">como escolher fontes confiáveis</a>.</li>
+            <li><strong>Se a busca perde o contexto</strong>, consulte os artigos sobre <a href="/blog/como-estruturar-base-de-conhecimento-categorias-metadados">categorias e metadados</a> e <a href="/blog/como-preparar-documentos-para-ia-encontrar-informacoes">preparação de documentos para IA</a>.</li>
+            <li><strong>Se falta uma rotina de trabalho</strong>, adapte a <a href="/blog/como-construir-primeira-base-de-conhecimento-exemplo-pratico">planilha da Clínica Aurora</a> e defina <a href="/blog/como-manter-base-de-conhecimento-atualizada-consistente-confiavel">como manter a base atualizada</a>.</li>
+            <li><strong>Se o assistente já está em teste</strong>, confira <a href="/blog/como-conectar-base-de-conhecimento-assistente-de-ia">como conectá-lo à base</a> e <a href="/blog/como-avaliar-ia-uso-base-de-conhecimento">como avaliar suas respostas</a>.</li>
+          </ul>
+          <p>A pergunta “Posso remarcar?” resume o caminho que percorremos nestes dez artigos, da organização de documentos à avaliação de um assistente. Na simulação, a equipe começou por esclarecer qual regra vale, quem pode abrir uma exceção e onde confirmar uma vaga. Esse trabalho já melhora o atendimento, mesmo antes de a IA entrar em operação.</p>
+
+          <h2>Referências técnicas</h2>
+          <ul>
+            <li>Autio, C. et al. <a href="https://doi.org/10.6028/NIST.AI.600-1" rel="noopener noreferrer" target="_blank" lang="en">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a>. NIST AI 600-1, 2024. Referência para avaliar riscos de acordo com o contexto de uso.</li>
+            <li>OWASP GenAI Security Project. <a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" rel="noopener noreferrer" target="_blank" lang="en">LLM08:2025 Vector and Embedding Weaknesses</a>. Recomendações sobre permissões, separação de dados e validação de fontes em sistemas com recuperação vetorial.</li>
+            <li>Es, S., James, J., Espinosa Anke, L. e Schockaert, S. <a href="https://aclanthology.org/2024.eacl-demo.16/" rel="noopener noreferrer" target="_blank" lang="en">RAGAs: Automated Evaluation of Retrieval Augmented Generation</a>. EACL 2024, System Demonstrations, p. 150–158. Estudo sobre a avaliação da recuperação e da fidelidade das respostas.</li>
+          </ul>
+          <div class="article-cta">
+            <h2>Qual processo da sua empresa vale testar primeiro?</h2>
+            <p>A Intellih ajuda sua equipe a escolher uma tarefa, organizar as fontes e definir como avaliar o primeiro fluxo de trabalho com IA.</p>
+            <a class="btn btn-primary" href="/#contato">Converse com a Intellih</a>
+          </div>
+        </article>
+        <nav class="article-nav" aria-label="Navegação da série">
+          <a class="btn btn-light" href="/blog/como-avaliar-ia-uso-base-de-conhecimento">← Parte 9</a>
+          <a class="btn btn-light" href="/blog/#bases-de-conhecimento">Ver a série completa</a>
+          <a class="btn btn-light" href="/blog/">Voltar para o blog</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Intellih Tecnologia</strong>
+        <p style="margin: 6px 0 0;">Soluções com IA para facilitar rotinas, organizar informações e transformar oportunidades em resultado.</p>
+        <p style="margin: 6px 0 0;">© <span id="year"></span> Intellih. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="socials" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/intellih.tecnologia" target="_blank" rel="noopener" aria-label="Instagram da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/intellih-tecnologia" target="_blank" rel="noopener" aria-label="LinkedIn da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 10h4v11H3V10Zm7 0h3.8v1.5h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-4v-4.86c0-1.16-.02-2.65-1.62-2.65-1.62 0-1.87 1.27-1.87 2.57V21H10V10Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@IntellihTecnologia" target="_blank" rel="noopener" aria-label="YouTube da Intellih">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.55 3.6 12 3.6 12 3.6s-7.55 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.85.5 9.4.5 9.4.5s7.55 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.5v-7l6.2 3.5-6.2 3.5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/chat-widget.js"></script>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const year = document.getElementById('year');
+
+    year.textContent = new Date().getFullYear();
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById('checklist');
+      const fields = Array.from(panel.querySelectorAll('select'));
+      const summary = document.getElementById('resumo');
+      const guidance = document.getElementById('orientacao');
+      const list = document.getElementById('pendencias');
+      function update() {
+        const pending = fields.filter(field => field.value !== 'ok');
+        const total = fields.length;
+        summary.textContent = (total - pending.length) + ' de ' + total + ' critérios com evidência';
+        list.replaceChildren();
+        if (!pending.length) {
+          guidance.textContent = 'Reúna as evidências e discuta um piloto com revisão humana. A decisão de liberar o atendimento direto exige uma avaliação separada.';
+          return;
+        }
+        const failed = pending.filter(field => field.value === 'gap');
+        guidance.textContent = failed.length
+          ? 'Resolva as lacunas identificadas e verifique os demais itens antes de avançar.'
+          : 'Verifique os itens pendentes antes de decidir sobre o piloto.';
+        const order = ['acesso', 'fontes', 'governanca', 'organizacao', 'busca', 'avaliacao', 'manutencao'];
+        order.forEach(id => {
+          const field = fields.find(item => item.id === id);
+          if (field.value === 'ok') return;
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = '#' + id;
+          link.textContent = field.dataset.topic;
+          li.append(link, ' — ', field.dataset.action);
+          list.append(li);
+        });
+      }
+      panel.addEventListener('change', update);
+      document.getElementById('imprimir').addEventListener('click', () => window.print());
+      document.getElementById('limpar').addEventListener('click', () => {
+        fields.forEach(field => { field.value = 'pending'; });
+        update();
+        fields[0].focus();
+      });
+      window.addEventListener('pageshow', update);
+      panel.querySelector('.review-tools').hidden = false;
+      document.getElementById('resultado').hidden = false;
+      update();
+    })();
+  </script>
+</body>
+</html>

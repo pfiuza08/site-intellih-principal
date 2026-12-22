@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.intellih.com.br/blog/</loc></url>
+  <url><loc>https://www.intellih.com.br/blog/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.intellih.com.br/blog/a-pequena-equipe-invisivel-funcoes-que-a-ia-pode-apoiar</loc></url>
   <url><loc>https://www.intellih.com.br/blog/agentic-rag-planejar-antes-de-responder</loc></url>
   <url><loc>https://www.intellih.com.br/blog/antes-da-ia-vem-o-fluxo</loc></url>
@@ -29,5 +29,6 @@
   <url><loc>https://www.intellih.com.br/blog/radar-ia-com-metodo</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.intellih.com.br/blog/radar-ia-com-metodo/agentes-de-ia-podem-omitir-falhas</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.intellih.com.br/blog/radar-ia-com-metodo/a-ia-nao-esqueceu-ela-lembrou-errado</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://www.intellih.com.br/blog/como-avaliar-ia-uso-base-de-conhecimento</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.intellih.com.br/blog/como-avaliar-ia-uso-base-de-conhecimento</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.intellih.com.br/blog/checklist-empresa-pronta-ia-base-de-conhecimento</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
