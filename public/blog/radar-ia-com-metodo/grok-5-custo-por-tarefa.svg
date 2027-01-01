@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="titulo">
+<title id="titulo">Grok 5: High e Max alcançaram 60 pontos no índice da Artificial Analysis. Custo por tarefa: US$ 2,98 e US$ 6,97, respectivamente.</title>
+<rect width="480" height="360" rx="24" fill="#242424"/>
+<g fill="#fff" font-family="Arial,sans-serif">
+<text x="30" y="46" fill="#ff994f" font-size="18" letter-spacing="2">GROK 5 · CUSTO POR TAREFA</text>
+<text x="30" y="94" font-size="30" font-weight="bold">60 pontos nos dois modos</text>
+<path d="M30 117H450" stroke="#626262"/>
+<g font-size="23" font-weight="bold"><text x="30" y="159">High</text><text x="450" y="159" text-anchor="end">US$ 2,98</text>
+<text x="30" y="238">Max</text><text x="450" y="238" text-anchor="end">US$ 6,97</text></g>
+<rect x="30" y="175" width="420" height="17" fill="#484848"/><rect x="30" y="175" width="179.57" height="17" fill="#ff994f"/>
+<rect x="30" y="254" width="420" height="17" fill="#fff"/>
+<text x="30" y="318" font-size="17" fill="#ddd">Artificial Analysis Intelligence Index · 31 dez 2026</text>
+</g></svg>
